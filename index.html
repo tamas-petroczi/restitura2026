@@ -91,7 +91,42 @@
       header { box-shadow: none; } .table-card, .card { box-shadow: none; }
       a { color: inherit; }
     }
-  </style>
+  
+    /* Mobile-first layout */
+    .wrap { width:100%; max-width:760px; margin:0 auto; padding:12px 10px 32px; }
+    header { padding:20px 16px; border-radius:14px; }
+    .chips { gap:6px; }
+    .chip { font-size:.8rem; }
+    .live-grid,.countdown-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .table-card { overflow:visible; background:transparent; border:0; box-shadow:none; }
+    table { width:100%; min-width:0; border-collapse:separate; border-spacing:0 10px; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+    tbody { display:grid; gap:10px; }
+    tbody tr { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; padding:10px 12px; background:#fff !important; border:1px solid var(--line); border-radius:13px; box-shadow:0 2px 8px rgba(16,24,40,.035); }
+    tbody td { display:block; min-width:0; padding:8px 0; border:0; font-size:.9rem; overflow-wrap:anywhere; }
+    tbody td:first-child { grid-column:1 / -1; padding-bottom:9px; margin-bottom:2px; border-bottom:1px solid var(--line); font-size:1.02rem; }
+    tbody td::before { content:attr(data-label); display:block; color:var(--muted); font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.025em; margin-bottom:3px; }
+    tbody td:first-child::before { display:none; }
+    .route-links a { display:inline-block; padding:5px 0; }
+    .delay-stepper { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; }
+    .delay-stepper output { min-width:76px; text-align:center; font-size:1.25rem; font-weight:800; font-variant-numeric:tabular-nums; }
+    .delay-stepper button { min-height:44px; }
+    .actions .action-btn { flex:1 1 100%; text-align:center; min-height:44px; }
+    .taxi-list { grid-template-columns:1fr; }
+    .card { padding:15px; }
+    @media (min-width:760px) {
+      .wrap { max-width:1180px; padding:28px 18px 56px; }
+      header { padding:28px; }
+      .table-card { overflow-x:auto; background:var(--paper); border:1px solid var(--line); }
+      table { min-width:980px; border-collapse:collapse; border-spacing:0; }
+      thead { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; }
+      tbody { display:table-row-group; }
+      tbody tr { display:table-row; padding:0; border:0; border-radius:0; box-shadow:none; }
+      tbody td { display:table-cell; padding:13px 12px; border-bottom:1px solid var(--line); font-size:inherit; }
+      tbody td::before { display:none; }
+      tbody td:first-child { grid-column:auto; padding:13px 12px; margin:0; border-bottom:1px solid var(--line); font-size:inherit; }
+    }
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -119,12 +154,7 @@
 <div class="countdown"><span class="live-label">Következő indulásig</span><strong id="next-countdown">—</strong></div>
 <div class="countdown"><span class="live-label">Kárpátia-koncertig</span><strong id="concert-countdown">—</strong></div>
 </div>
-<div class="delay-panel">
-<label for="delay-minutes">Tényleges késés korrekciója (perc)</label>
-<input id="delay-minutes" max="180" min="-30" step="1" type="number" value="0"/>
-<button class="action-btn" id="apply-delay" type="button">Késés alkalmazása</button>
-<p class="delay-status" id="delay-status">A menetrend szerinti időpontok alapján követünk. A késést itt kézzel is beállíthatjátok.</p>
-</div>
+<div class="delay-panel"><label for="delay-minutes">Vonatkésés korrekciója</label><div class="delay-stepper"><button aria-label="Késés csökkentése 5 perccel" class="action-btn" id="delay-minus" type="button">− 5 perc</button><output aria-live="polite" id="delay-minutes">0 perc</output><button aria-label="Késés növelése 5 perccel" class="action-btn" id="delay-plus" type="button">+ 5 perc</button></div><p class="delay-status" id="delay-status">A gombokkal 5 percenként módosíthatjátok a menetrendet. A beállítás megmarad ezen a készüléken.</p></div>
 <div class="actions">
 <a class="action-btn primary" href="https://emma.mav.hu/" rel="noopener" target="_blank">MÁV EMMA · élő késések ↗</a>
 <a class="action-btn" href="https://vonatinfo.mav.hu/" rel="noopener" target="_blank">MÁV Vonatinfó ↗</a>
@@ -143,74 +173,74 @@
 <th>Kocsmában tölthető idő</th><th>Vonatos sör</th><th>Jegypénztár</th>
 </tr></thead>
 <tbody><tr>
-<td><strong>Szeged</strong></td>
-<td>—</td>
-<td>11:37 · IC 715</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Szeged+vas%C3%BAt%C3%A1llom%C3%A1s+resti" rel="noopener" target="_blank">Szegedi vasúti resti<span aria-hidden="true"> ↗</span></a><small>A vasútállomás épületében</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td>0 m · helyben, az állomás épületében</td>
-<td>—</td>
-<td>1 sör</td>
-<td>Nyitva</td>
+<td data-label="Megálló"><strong>Szeged</strong></td>
+<td data-label="Érkezés">—</td>
+<td data-label="Továbbindulás · vonatszám">11:37 · IC 715</td>
+<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Szeged+vas%C3%BAt%C3%A1llom%C3%A1s+resti" rel="noopener" target="_blank">Szegedi vasúti resti<span aria-hidden="true"> ↗</span></a><small>A vasútállomás épületében</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
+<td data-label="Távolság, egyirányú séta">0 m · helyben, az állomás épületében</td>
+<td data-label="Kocsmában tölthető idő">—</td>
+<td data-label="Vonatos sör">1 sör</td>
+<td data-label="Jegypénztár">Nyitva</td>
 </tr>
 <tr>
-<td><strong>Szatymaz</strong></td>
-<td>11:51 · IC 715</td>
-<td>12:52 · IC 725</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=100+Eves+Fogado+Vas+utca+3-5+Szatymaz" rel="noopener" target="_blank">100 Éves Fogadó<span aria-hidden="true"> ↗</span></a><small>Szatymaz, Vasút utca 3–5.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Szatymaz%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=100%20%C3%89ves%20Fogad%C3%B3%2C%20Szatymaz&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td>Az állomással szemben · kb. 1 perc</td>
-<td>50 perc</td>
-<td>—</td>
-<td>Nincs pénztár</td>
+<td data-label="Megálló"><strong>Szatymaz</strong></td>
+<td data-label="Érkezés">11:51 · IC 715</td>
+<td data-label="Továbbindulás · vonatszám">12:52 · IC 725</td>
+<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=100+Eves+Fogado+Vas+utca+3-5+Szatymaz" rel="noopener" target="_blank">100 Éves Fogadó<span aria-hidden="true"> ↗</span></a><small>Szatymaz, Vasút utca 3–5.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Szatymaz%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=100%20%C3%89ves%20Fogad%C3%B3%2C%20Szatymaz&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
+<td data-label="Távolság, egyirányú séta">Az állomással szemben · kb. 1 perc</td>
+<td data-label="Kocsmában tölthető idő">50 perc</td>
+<td data-label="Vonatos sör">—</td>
+<td data-label="Jegypénztár">Nincs pénztár</td>
 </tr>
 <tr>
-<td><strong>Kistelek</strong></td>
-<td>13:04 · IC 725</td>
-<td>14:05 · IC 735</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kisteleki+Ifj%C3%BAs%C3%A1gi+H%C3%A1z%2C+Kistelek" rel="noopener" target="_blank">Presszó (Ifjúsági Ház mellett)<span aria-hidden="true"> ↗</span></a><small>Kistelek, Kossuth tér / Ifjúsági Ház környéke</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kistelek%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Kisteleki%20Ifj%C3%BAs%C3%A1gi%20H%C3%A1z%2C%20Kistelek&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td>Kb. 1 236 m · 15 perc</td>
-<td>26 perc</td>
-<td>—</td>
-<td>Nyitva · 15:20-ig</td>
+<td data-label="Megálló"><strong>Kistelek</strong></td>
+<td data-label="Érkezés">13:04 · IC 725</td>
+<td data-label="Továbbindulás · vonatszám">14:05 · IC 735</td>
+<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kisteleki+Ifj%C3%BAs%C3%A1gi+H%C3%A1z%2C+Kistelek" rel="noopener" target="_blank">Presszó (Ifjúsági Ház mellett)<span aria-hidden="true"> ↗</span></a><small>Kistelek, Kossuth tér / Ifjúsági Ház környéke</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kistelek%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Kisteleki%20Ifj%C3%BAs%C3%A1gi%20H%C3%A1z%2C%20Kistelek&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
+<td data-label="Távolság, egyirányú séta">Kb. 1 236 m · 15 perc</td>
+<td data-label="Kocsmában tölthető idő">26 perc</td>
+<td data-label="Vonatos sör">—</td>
+<td data-label="Jegypénztár">Nyitva · 15:20-ig</td>
 </tr>
 <tr>
-<td><strong>Kiskunfélegyháza</strong></td>
-<td>14:26 · IC 735</td>
-<td>15:30 · IC 703</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Akvarium+Bufe+Majsai+ut+5+Kiskunfelegyhaza" rel="noopener" target="_blank">Akvárium Büfé<span aria-hidden="true"> ↗</span></a><small>Kiskunfélegyháza, Majsai út 5.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kiskunf%C3%A9legyh%C3%A1za%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Akv%C3%A1rium%20B%C3%BCf%C3%A9%2C%20Kiskunf%C3%A9legyh%C3%A1za&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td>Kb. 350 m · 5 perc</td>
-<td>46 perc összesen<small>Opcionálisan: kb. 30 perc taxi + 10–15 perc sörözés</small></td>
-<td>—</td>
-<td>Nyitva</td>
+<td data-label="Megálló"><strong>Kiskunfélegyháza</strong></td>
+<td data-label="Érkezés">14:26 · IC 735</td>
+<td data-label="Továbbindulás · vonatszám">15:30 · IC 703</td>
+<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Akvarium+Bufe+Majsai+ut+5+Kiskunfelegyhaza" rel="noopener" target="_blank">Akvárium Büfé<span aria-hidden="true"> ↗</span></a><small>Kiskunfélegyháza, Majsai út 5.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kiskunf%C3%A9legyh%C3%A1za%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Akv%C3%A1rium%20B%C3%BCf%C3%A9%2C%20Kiskunf%C3%A9legyh%C3%A1za&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
+<td data-label="Távolság, egyirányú séta">Kb. 350 m · 5 perc</td>
+<td data-label="Kocsmában tölthető idő">46 perc összesen<small>Opcionálisan: kb. 30 perc taxi + 10–15 perc sörözés</small></td>
+<td data-label="Vonatos sör">—</td>
+<td data-label="Jegypénztár">Nyitva</td>
 </tr>
 <tr>
-<td><strong>Kecskemét</strong></td>
-<td>15:46 · IC 703</td>
-<td>16:48 · IC 713</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Buszos+Kocsma+Bethlen+korut+10+Kecskemet" rel="noopener" target="_blank">Buszos Kocsma<span aria-hidden="true"> ↗</span></a><small>Kecskemét, Bethlen körút 10.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kecskem%C3%A9t%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Buszos%20Kocsma%2C%20Kecskem%C3%A9t&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td>264 m · 3 perc</td>
-<td>48 perc</td>
-<td>—</td>
-<td>Nyitva</td>
+<td data-label="Megálló"><strong>Kecskemét</strong></td>
+<td data-label="Érkezés">15:46 · IC 703</td>
+<td data-label="Továbbindulás · vonatszám">16:48 · IC 713</td>
+<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Buszos+Kocsma+Bethlen+korut+10+Kecskemet" rel="noopener" target="_blank">Buszos Kocsma<span aria-hidden="true"> ↗</span></a><small>Kecskemét, Bethlen körút 10.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kecskem%C3%A9t%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Buszos%20Kocsma%2C%20Kecskem%C3%A9t&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
+<td data-label="Távolság, egyirányú séta">264 m · 3 perc</td>
+<td data-label="Kocsmában tölthető idő">48 perc</td>
+<td data-label="Vonatos sör">—</td>
+<td data-label="Jegypénztár">Nyitva</td>
 </tr>
 <tr>
-<td><strong>Nagykőrös</strong></td>
-<td>16:59 · IC 713</td>
-<td>18:00 · IC 723</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Godor+Music+Pub+Kossuth+Lajos+ut+103+Nagykoros" rel="noopener" target="_blank">Gödör Music Pub<span aria-hidden="true"> ↗</span></a><small>Nagykőrös, Kossuth Lajos út 103.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nagyk%C5%91r%C3%B6s%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=G%C3%B6d%C3%B6r%20Music%20Pub%2C%20Nagyk%C5%91r%C3%B6s&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td>171 m · 2 perc</td>
-<td>48 perc</td>
-<td>1 sör</td>
-<td>18:00-ig</td>
+<td data-label="Megálló"><strong>Nagykőrös</strong></td>
+<td data-label="Érkezés">16:59 · IC 713</td>
+<td data-label="Továbbindulás · vonatszám">18:00 · IC 723</td>
+<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Godor+Music+Pub+Kossuth+Lajos+ut+103+Nagykoros" rel="noopener" target="_blank">Gödör Music Pub<span aria-hidden="true"> ↗</span></a><small>Nagykőrös, Kossuth Lajos út 103.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nagyk%C5%91r%C3%B6s%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=G%C3%B6d%C3%B6r%20Music%20Pub%2C%20Nagyk%C5%91r%C3%B6s&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
+<td data-label="Távolság, egyirányú séta">171 m · 2 perc</td>
+<td data-label="Kocsmában tölthető idő">48 perc</td>
+<td data-label="Vonatos sör">1 sör</td>
+<td data-label="Jegypénztár">18:00-ig</td>
 </tr>
 <tr>
-<td><strong>Cegléd</strong></td>
-<td>18:12 · IC 723</td>
-<td>—</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Robi+Falatozo+Mozdony+utca+25+Cegled" rel="noopener" target="_blank">Robi Falatozó<span aria-hidden="true"> ↗</span></a><small>Cegléd, Mozdony utca 25.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cegl%C3%A9d%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Robi%20Falatoz%C3%B3%2C%20Cegl%C3%A9d&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td>85 m · 1 perc</td>
-<td>—</td>
-<td>—</td>
-<td>18:45-ig</td>
+<td data-label="Megálló"><strong>Cegléd</strong></td>
+<td data-label="Érkezés">18:12 · IC 723</td>
+<td data-label="Továbbindulás · vonatszám">—</td>
+<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Robi+Falatozo+Mozdony+utca+25+Cegled" rel="noopener" target="_blank">Robi Falatozó<span aria-hidden="true"> ↗</span></a><small>Cegléd, Mozdony utca 25.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cegl%C3%A9d%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Robi%20Falatoz%C3%B3%2C%20Cegl%C3%A9d&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
+<td data-label="Távolság, egyirányú séta">85 m · 1 perc</td>
+<td data-label="Kocsmában tölthető idő">—</td>
+<td data-label="Vonatos sör">—</td>
+<td data-label="Jegypénztár">18:45-ig</td>
 </tr></tbody>
 </table>
 </div>
@@ -281,7 +311,6 @@
       A sétaidők becslések. A vendéglátóhelyek és pénztárak nyitvatartása változhat; indulás előtt érdemes ellenőrizni.
     </footer>
 </main>
-
 <script>
 (() => {
   const date = '2026-12-29';
@@ -302,13 +331,26 @@
     return h ? `${h} ó ${m} p` : m ? `${m} p ${s} mp` : `${s} mp`;
   };
   let delay = Number(localStorage.getItem('resti-delay-min') || 0);
-  byId('delay-minutes').value = delay;
-  byId('apply-delay').addEventListener('click', () => {
-    delay = Math.max(-30, Math.min(180, Number(byId('delay-minutes').value || 0)));
+  delay = Math.max(-30, Math.min(180, Math.round(delay/5)*5));
+  const delayDisplay = byId('delay-minutes');
+  const delayStatus = byId('delay-status');
+  function renderDelay() {
+    delayDisplay.textContent = `${delay > 0 ? '+' : ''}${delay} perc`;
+    delayStatus.textContent = delay === 0
+      ? 'Menetrend szerinti időpontok.'
+      : `A követés ${delay > 0 ? '+' : ''}${delay} perces korrekcióval számol.`;
     localStorage.setItem('resti-delay-min', String(delay));
-    byId('delay-status').textContent = `Kézi késéskorrekció alkalmazva: ${delay > 0 ? '+' : ''}${delay} perc.`;
     update();
+  }
+  byId('delay-minus').addEventListener('click', () => {
+    delay = Math.max(-30, delay - 5);
+    renderDelay();
   });
+  byId('delay-plus').addEventListener('click', () => {
+    delay = Math.min(180, delay + 5);
+    renderDelay();
+  });
+  renderDelay();
   const clock = byId('live-clock'), status=byId('live-status'), passed=byId('live-passed'), next=byId('live-next');
   function updateClock() {
     clock.textContent = `A készülék helyi ideje: ${new Date().toLocaleString('hu-HU')}`;
