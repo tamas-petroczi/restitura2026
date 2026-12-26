@@ -1272,7 +1272,7 @@
       <span class="done-badge" id="done-badge">🤔 Kiszálltál valahol csajozni?</span>
       <div class="hero-main">
         <div>
-          <h1 class="hero-title">Túra teljesítve!</h1>
+          <h1 class="hero-title">Túra befejezve</h1>
           <p class="hero-sub">Szeged → Cegléd · 2026. dec. 29.</p>
         </div>
         <div class="hero-stat">
@@ -1790,7 +1790,7 @@
       concertCardText = `Kezdésig: ${concertText}`;
     } else if (now < concertMs) {
       concertText = 'Már megy a buli!';
-      concertLabel = `koncert · ${fmtDurCompact(concertMs - now)}`;
+      concertLabel = `koncertig ${fmtDurCompact(concertMs - now)}`;
       concertCardText = `Már megy a buli! · Kezdésig: ${fmtDurCompact(concertMs - now)}`;
     } else {
       concertText = 'KÁRPÁTIA!';

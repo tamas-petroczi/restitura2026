@@ -73,7 +73,7 @@ flowchart TD
     D -->|"now >= arrMs + walkMs"| E["at · at-pub<br/>Most itt iszunk<br/>Stat: Kocsmában még"]
     E -->|"now >= leavePubMs (85% rule)"| F
     F -->|"now >= nextDepMs"| C
-    C -->|"now >= lastArr (18:12 + IC 723 delay)"| G["done · Túra teljesítve!<br/>Completion Hero + 1h grace"]
+    C -->|"now >= lastArr (18:12 + IC 723 delay)"| G["done · Túra befejezve<br/>Completion Hero + 1h grace"]
     G -->|"now >= 2026-12-30 00:00"| H["Farewell / Lock Screen<br/>Stats + see you in 2027"]
 ```
 
@@ -168,7 +168,7 @@ Priority order on the `Élő` tab:
 | Window | Hero 3rd Stat | Label | `Cegléd` Concert Card |
 |---|---|---|---|
 | `< 18:30` | `<countdown>` | `koncertig` | `Kezdésig: <countdown>` |
-| `18:30 – 19:59` | `Már megy a buli!` | `koncert · <countdown>` | `Már megy a buli! · Kezdésig: <countdown>` |
+| `18:30 – 19:59` | `Már megy a buli!` | `koncertig <countdown>` | `Már megy a buli! · Kezdésig: <countdown>` |
 | `20:00 – 23:59` | `KÁRPÁTIA!` | `🎸 élő` | `🎸 KÁRPÁTIA! · Már szól a koncert!` |
 | `≥ 2026-12-30 00:00` | Full-screen lock (`#farewell-screen`) | — | Hidden behind farewell stats screen |
 
