@@ -36,6 +36,8 @@
     --banner-bg: #1f6e4a;
     --red: #b42318;
     --red-soft: #fdecea;
+    --red-border: #f1b4ae;
+    --red-strong: #7a1811;
     --warn-bg: #fff5e1;
     --warn-border: #e5b96b;
     --warn-ink: #6e3d13;
@@ -77,6 +79,8 @@
       --banner-bg: #1f6e4a;
       --red: #fca5a5;
       --red-soft: #331817;
+      --red-border: #7f2d2a;
+      --red-strong: #fecaca;
       --warn-bg: #2e2010;
       --warn-border: #7a5219;
       --warn-ink: #fcd9a0;
@@ -580,6 +584,10 @@
     line-height: 1.45;
   }
   .warn-card strong { color: var(--warn-strong); }
+  .warn-card.danger {
+    background: var(--red-soft);
+    border-color: var(--red-border);
+  }
 
   .soft-pill {
     display: flex;
@@ -854,6 +862,11 @@
     border: 1px solid var(--warn-border);
     color: var(--warn-ink);
   }
+  .stop-note.danger {
+    background: var(--red-soft);
+    border: 1px solid var(--red-border);
+    color: var(--ink);
+  }
   .stop-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1073,6 +1086,22 @@
     gap: 6px;
     margin-top: 5px;
   }
+  .test-timeline {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .test-timeline input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--amber);
+    height: 22px;
+    margin: 0;
+    cursor: pointer;
+  }
   .test-mini { display: flex; gap: 5px; align-items: center; }
 
   @media print {
@@ -1089,14 +1118,14 @@
 <div class="app">
   <!-- Update banner (shown only when a new SW version installs) -->
   <div id="update-banner" class="update-banner hidden" role="status">
-    <span>Új verzió elérhető (<span id="update-ver">v11</span>).</span>
+    <span>Új verzió elérhető (<span id="update-ver">v12</span>).</span>
     <button id="update-reload" type="button">Frissítés</button>
   </div>
 
   <!-- HERO HEADER (Full on Élő tab, compact on other tabs) -->
   <header id="hero" class="hero">
     <div class="hero-top">
-      <span id="hero-date">2026. dec. 29. · RESTI TÚRA · v11</span>
+      <span id="hero-date">2026. dec. 29. · RESTI TÚRA · v12</span>
       <div class="hero-meta-right">
         <span id="header-beer-pill" class="pill-dark tabnum hidden">🍺 <span id="header-beer-count">0/9</span></span>
         <span class="pill-dark tabnum"><span id="conn-dot" class="live-dot ok"></span><span id="live-clock">--:--</span></span>
@@ -1265,8 +1294,8 @@
       <p><strong>Tájékozódási pont:</strong> a ravatalozó előtt, a jobb oldalon keressétek az urnás sírokat, kissé diagonális irányban.</p>
       <p><strong>A 46 perces teljes kiskunfélegyházi megállóból:</strong> kb. 30 percet szánjatok a taxira a vasútállomás–Felsőtemető–Akvárium Büfé útvonalon, és 10–15 percet egy gyors sörözésre az Akvárium Büfében. A taxival egyeztessétek előre a visszajutást a vasútállomásra is.</p>
       <p><strong>Taxi rendelése:</strong> már Kistelekről induláskor, 14:05-kor telefonáljatok, és kérjetek felvételt a kiskunfélegyházi vasútállomáshoz.</p>
-      <div class="warn-card" style="margin-top:8px;">
-        <strong>Fontos:</strong> 14:26-kor érkeztek, a következő vonat 15:30-kor indul. A 30 perc taxi és a 10–15 perc sörözés együtt 40–45 perc, így csak kb. <strong>1–6 perc tartalék</strong> marad. Ezt nagyon feszes programként kezeljétek: a taxi menetidejét előre egyeztessétek, és a 15:30-as vonat elérését tartsátok elsődlegesnek. Ha a taxi késik vagy a menetidő hosszabb, hagyjátok ki a temetői kitérőt.
+      <div class="warn-card danger" style="margin-top:8px;">
+        <strong>Fontos:</strong> 14:26-kor érkeztek, a következő vonat 15:30-kor indul. A 30 perc taxi és a 10–15 perc sörözés együtt 40–45 perc, így csak kb. <strong>pár perc tartalék</strong> marad. Ezt nagyon feszes programként kezeljétek: a taxi menetidejét előre egyeztessétek, és a 15:30-as vonat elérését tartsátok elsődlegesnek. Ha a taxi késik vagy a menetidő hosszabb, hagyjátok ki a temetői kitérőt.
       </div>
       <div class="taxi-list">
         <div class="taxi-item">
@@ -1315,7 +1344,7 @@
       <h3>BORG ApartmanHáz</h3>
       <p>2700 Cegléd, Vécsei utca 24., Magyarország</p>
       <div style="margin-top:10px;">
-        <a class="btn-link soft" style="width:100%;" href="https://www.google.com/maps/search/?api=1&amp;query=BORG+ApartmanHaz+Vecsei+utca+24+Cegled" rel="noopener" target="_blank">Útvonal / térkép ↗</a>
+        <a class="btn-link soft" style="width:100%;" href="https://www.google.com/maps/search/?api=1&amp;query=BORG+ApartmanHaz+Vecsei+utca+24+Cegled" rel="noopener" target="_blank">Térkép ↗</a>
       </div>
     </article>
 
@@ -1328,6 +1357,7 @@
       <div class="concert-actions">
         <a class="hero-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gal+Jozsef+Sportcsarnok+Rakoczi+ut+33+Cegled" rel="noopener" target="_blank">Gál József Sportcsarnok · térkép ↗</a>
         <a class="hero-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Cegl%C3%A9d%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=G%C3%A1l%20J%C3%B3zsef%20Sportcsarnok%2C%20Cegl%C3%A9d&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal az állomástól ↗</a>
+        <a class="hero-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=BORG%20ApartmanH%C3%A1z%2C%202700%20Cegl%C3%A9d%2C%20V%C3%A9csei%20utca%2024.&amp;destination=G%C3%A1l%20J%C3%B3zsef%20Sportcsarnok%2C%202700%20Cegl%C3%A9d%2C%20R%C3%A1k%C3%B3czi%20%C3%BAt%2033.&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal a szállástól ↗</a>
         <a class="hero-btn primary" href="https://www.karpatiazenekar.hu/concert-info.php?id=1652" rel="noopener" target="_blank">Jegyinfo: 7 500 Ft / 8 500 Ft ↗</a>
       </div>
     </article>
@@ -1347,26 +1377,27 @@
     </div>
     <div class="test-chips" id="test-presets">
       <button type="button" class="test-chip active" data-sim="real">Valós idő</button>
-      <button type="button" class="test-chip" data-sim="10:45">10:45 · Előtte</button>
-      <button type="button" class="test-chip" data-sim="11:42">11:42 · Úton 🍺 (715)</button>
-      <button type="button" class="test-chip" data-sim="12:15">12:15 · Szatymaz</button>
-      <button type="button" class="test-chip" data-sim="12:58">12:58 · Úton (725)</button>
+      <button type="button" class="test-chip" data-sim="11:42">11:42 · Úton 🍺</button>
+      <button type="button" class="test-chip" data-sim="12:58">12:58 · Úton</button>
       <button type="button" class="test-chip" data-sim="13:10">13:10 · Kocsmába</button>
       <button type="button" class="test-chip" data-sim="13:30">13:30 · Kistelek</button>
       <button type="button" class="test-chip" data-sim="13:52">13:52 · Állomásra</button>
       <button type="button" class="test-chip" data-sim="14:40">14:40 · KKF taxi</button>
       <button type="button" class="test-chip" data-sim="17:20">17:20 · Nagykőrös</button>
-      <button type="button" class="test-chip" data-sim="18:05">18:05 · Úton 🍺 (723)</button>
-      <button type="button" class="test-chip" data-sim="18:20">18:20 · Cegléd (kész)</button>
+      <button type="button" class="test-chip" data-sim="18:20">18:20 · Kész</button>
+    </div>
+    <div class="test-timeline">
+      <span class="tabnum">10:30</span>
+      <input type="range" id="test-slider" min="630" max="1260" step="1" value="645" aria-label="Idővonal csúszka (dec. 29. 10:30–21:00)" />
+      <span class="tabnum">21:00</span>
     </div>
     <div class="test-row-2">
-      <div class="test-mini">
+      <div class="test-timeline" style="flex:1; margin-top:0; min-width:0;">
         <span>Sörök:</span>
-        <button type="button" class="test-chip" data-sim-beers="0">0/9</button>
-        <button type="button" class="test-chip" data-sim-beers="6">6/9</button>
-        <button type="button" class="test-chip" data-sim-beers="9">9/9</button>
+        <input type="range" id="test-beer-slider" min="0" max="9" step="1" value="0" aria-label="Sörök csúszka (0–9)" />
+        <span class="tabnum" id="test-beer-val" style="min-width:24px; text-align:right;">0/9</span>
       </div>
-      <div class="test-mini">
+      <div class="test-mini" style="flex-shrink:0;">
         <button type="button" class="test-chip" id="test-delay-plus">Késés +5 p</button>
         <button type="button" class="test-chip" id="test-delay-zero">0 p</button>
       </div>
@@ -1396,7 +1427,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = 'v11';
+  const APP_VERSION = 'v12';
   const TOUR_DATE = '2026-12-29';
   const TZ_OFFSET = '+01:00'; // Hungary winter time (CET)
   const STORAGE_BEERS = 'resti-beers-v1';
@@ -1451,7 +1482,7 @@
       taxiFlag: true,
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Akvarium+Bufe+Majsai+ut+5+Kiskunfelegyhaza',
       walkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Kiskunf%C3%A9legyh%C3%A1za%20vas%C3%BAt%C3%A1llom%C3%A1s&destination=Akv%C3%A1rium%20B%C3%BCf%C3%A9%2C%20Kiskunf%C3%A9legyh%C3%A1za&travelmode=walking',
-      note: 'Opcionális Felsőtemető taxi: kb. 30 perc taxi + 10–15 perc sörözés (csak 1–6 perc tartalék!). Részletek a Taxi/Jegy fülön.'
+      note: 'Opcionális Felsőtemető taxi: kb. 30 perc taxi + 10–15 perc sörözés (csak pár perc tartalék!). Részletek a Taxi/Jegy fülön.'
     },
     {
       name: 'Kecskemét', mono: 'KEC', beerId: 'kec',
@@ -1782,6 +1813,21 @@
   }
   let lastBeerUnlockSig = '';
 
+  function getDoneBadgeText(now) {
+    const base = checkedBeers.size;
+    if (base >= 9) {
+      return extras.beer > 0 || extras.tuske > 0 ? '👑 Legenda resti-mester!' : '🏆 Arany resti-mester!';
+    }
+    const lastLeg = LEGS[LEGS.length - 1];
+    const lastArrMs = toMs(lastLeg.arr, legDelay(lastLeg.train));
+    const graceEndMs = lastArrMs + 60 * 60000;
+    const allPrevEightDrank = base === 8 && !checkedBeers.has('ceg');
+    if (allPrevEightDrank && now >= lastArrMs && now < graceEndMs) {
+      return '🍺 Megittad az utolsó söröd?';
+    }
+    return base >= 6 ? '😔 Ez most PP volt' : '🤔 Kiszálltál valahol csajozni?';
+  }
+
   // Render B1 9-button beer counter + extra sör & extra tüske counters
   function renderBeerCounter(now = getNow()) {
     const base = checkedBeers.size;
@@ -1794,11 +1840,7 @@
     byId('beer-count').textContent = `${base} / 9${extraSuffix}${base >= 9 ? ' 🎉' : ''}`;
     byId('header-beer-count').textContent = `${totalBeer}/9${extras.tuske > 0 ? ` · ${extras.tuske}🥃` : ''}`;
     byId('done-beer-stat').textContent = `${totalBeer}/9${extras.tuske > 0 ? ` +${extras.tuske}🥃` : ''}`;
-    byId('done-badge').textContent = base >= 9
-      ? (extras.beer > 0 || extras.tuske > 0 ? '👑 Legenda resti-mester!' : '🏆 Arany resti-mester!')
-      : base >= 6
-        ? '😔 Ez most PP volt'
-        : '🤔 Kiszálltál valahol csajozni?';
+    byId('done-badge').textContent = getDoneBadgeText(now);
 
     const beerOut = byId('extra-beer-out');
     beerOut.textContent = String(extras.beer);
@@ -1806,6 +1848,11 @@
     const tuskeOut = byId('extra-tuske-out');
     tuskeOut.textContent = String(extras.tuske);
     tuskeOut.classList.toggle('has-val', extras.tuske > 0);
+
+    if (isTestMode && byId('test-beer-slider')) {
+      byId('test-beer-slider').value = String(base);
+      byId('test-beer-val').textContent = `${base}/9`;
+    }
 
     lastBeerUnlockSig = BEER_SLOTS.map(slot => (now >= getBeerUnlockMs(slot.id) ? '1' : '0')).join('');
 
@@ -1869,7 +1916,7 @@
           pubNoteExtra = 'Az érkezési késés miatt a csatlakozás veszélyben van!';
         } else {
           pubText = `${rawMin} perc`;
-          pubTone = s.taxiFlag || (arrDelay !== 0 || depDelay !== 0) ? 'warn' : '';
+          pubTone = rawMin < 15 ? 'danger' : rawMin < 30 ? 'warn' : '';
           if (arrDelay !== 0 || depDelay !== 0) {
             pubNoteExtra = `A korrekcióval számolt kocsmázási idő (${arrDelay ? `${incomingLeg.train}: ${delayLabel(arrDelay)}` : ''}${arrDelay && depDelay ? ', ' : ''}${depDelay ? `${outgoingLeg.train}: ${delayLabel(depDelay)}` : ''}).`;
           }
@@ -1913,6 +1960,7 @@
                 <span class="stop-pub-trunc">${s.pub}</span>
                 <span class="stop-badges">
                   ${s.trainBeer ? `<span class="train-chip">🍺 ${s.train ? s.train : ''}</span>` : ''}
+                  ${s.taxiFlag ? `<span class="pub-time-pill danger" title="Fakultatív program: Felsőtemető taxi">⚠️ Taxi</span>` : ''}
                   <span class="pub-time-pill tabnum${pubTone ? ` ${pubTone}` : ''}">${pubText}</span>
                 </span>
               </div>
@@ -1927,7 +1975,7 @@
                   ${s.trainBeer ? `<div><strong>Vonatos sör:</strong> ${s.trainBeer}</div>` : ''}
                 </div>
                 ${pubNoteExtra ? `<div class="stop-note warn">${pubNoteExtra}</div>` : ''}
-                ${s.note ? `<div class="stop-note${s.taxiFlag ? ' warn' : ''}">${s.note}</div>` : ''}
+                ${s.note ? `<div class="stop-note${s.taxiFlag ? ' danger' : ''}">${s.note}</div>` : ''}
                 <div class="stop-actions">
                   <a class="btn-link soft" href="${s.mapUrl}" rel="noopener" target="_blank">Térkép ↗</a>
                   <a class="btn-link soft" href="${s.walkUrl}" rel="noopener" target="_blank">Gyalog ↗</a>
@@ -1941,7 +1989,9 @@
   }
 
   function renderContextCard(st) {
-    const key = `${st.phase}|${st.stopIdx}|${legDelay('IC 715')}`;
+    const ic1Done = checkedBeers.has('ic1');
+    const ic2Done = checkedBeers.has('ic2');
+    const key = `${st.phase}|${st.stopIdx}|${st.activeLegIdx}|${legDelay('IC 715')}|${legDelay('IC 723')}|${ic1Done}|${ic2Done}`;
     if (key === lastContextKey) return;
     lastContextKey = key;
 
@@ -1965,11 +2015,36 @@
       return;
     }
 
+    // Train-beer reminders (Szeged→Szatymaz on IC 715, Nagykőrös→Cegléd on IC 723)
+    if (st.phase === 'transit' && st.activeLegIdx === 0 && !ic1Done) {
+      el.innerHTML = `
+        <div class="warn-card">
+          <strong>🍺 Vonatos sör emlékeztető (IC 715):</strong> elindult a Szeged–Szatymaz szakasz — indulhat az <strong>1. vonatos sör</strong>! Ne felejtsétek el pipálni fent (<strong>V1</strong>).
+        </div>`;
+      return;
+    }
+
+    if (st.phase === 'at' && st.stopIdx === 5 && !ic2Done) {
+      el.innerHTML = `
+        <div class="warn-card">
+          <strong>🍺 Vonatos sör emlékeztető (IC 723):</strong> a Nagykőrös–Cegléd szakaszon jár a <strong>2. vonatos sör</strong>! Készítsétek be a <strong>${fmtHM(st.depMs)}</strong>-kor induló IC 723-ra.
+        </div>`;
+      return;
+    }
+
+    if (st.phase === 'transit' && st.activeLegIdx === 5 && !ic2Done) {
+      el.innerHTML = `
+        <div class="warn-card">
+          <strong>🍺 Vonatos sör emlékeztető (IC 723):</strong> úton Cegléd felé — indulhat a <strong>2. vonatos sör</strong>! Ne felejtsétek el pipálni fent (<strong>V2</strong>).
+        </div>`;
+      return;
+    }
+
     const curStop = STOPS[st.stopIdx];
     if (curStop.taxiFlag) {
       el.innerHTML = `
-        <div class="warn-card">
-          <strong>Felsőtemető taxi (Kiskunfélegyháza):</strong> 30 perc taxi + 10–15 perc sörözés = csak <strong>1–6 perc tartalék</strong> a 15:30-as IC 703-ig! Részletek és telefonszámok:
+        <div class="warn-card danger">
+          <strong>Felsőtemető taxi (Kiskunfélegyháza):</strong> 30 perc taxi + 10–15 perc sörözés = csak <strong>pár perc tartalék</strong> a 15:30-as IC 703-ig! Részletek és telefonszámok:
           <button type="button" class="text-btn" data-go-tab="info" style="padding:0 2px; text-decoration:underline;">Taxi/Jegy fül →</button>
         </div>`;
       return;
@@ -2018,6 +2093,9 @@
     byId('concert-pill-val').textContent = st.concertText;
     byId('cegled-concert-cd').textContent = `Kezdésig: ${st.concertText}`;
     byId('done-concert-stat').textContent = st.concertText;
+    if (st.phase === 'done') {
+      byId('done-badge').textContent = getDoneBadgeText(st.now);
+    }
 
     // Update phase-specific Hero values (text-only updates, no DOM churn!)
     if (st.phase === 'before') {
@@ -2230,21 +2308,16 @@
   if (isTestMode) {
     const testBar = byId('test-bar');
     const testFab = byId('test-fab');
+    const testSlider = byId('test-slider');
     testBar.classList.remove('hidden');
 
-    byId('test-collapse').addEventListener('click', () => {
-      testBar.classList.add('hidden');
-      testFab.classList.remove('hidden');
-    });
-    testFab.addEventListener('click', () => {
-      testFab.classList.add('hidden');
-      testBar.classList.remove('hidden');
-    });
+    const hhmmToMin = hhmm => {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    };
+    const minToHHMM = mins => `${pad2(Math.floor(mins / 60))}:${pad2(mins % 60)}`;
 
-    byId('test-presets').addEventListener('click', e => {
-      const btn = e.target.closest('[data-sim]');
-      if (!btn) return;
-      const val = btn.dataset.sim;
+    function applySimTime(val, syncSlider = true) {
       activeSimPreset = val;
       const targetNow = val === 'real' ? Date.now() : toMs(val, 0);
       testOffsetMs = val === 'real' ? 0 : targetNow - Date.now();
@@ -2265,8 +2338,11 @@
         clearDelaysFromLeg(scheduledLegIdx);
       }
       document.querySelectorAll('#test-presets .test-chip').forEach(b => {
-        b.classList.toggle('active', b === btn);
+        b.classList.toggle('active', b.dataset.sim === val);
       });
+      if (syncSlider) {
+        testSlider.value = val === 'real' ? 645 : Math.max(630, Math.min(1260, hhmmToMin(val)));
+      }
       expandedStop = null;
       lastRouteSignature = '';
       lastContextKey = '';
@@ -2275,21 +2351,44 @@
         expandedStop = computeState(getNow()).stopIdx;
       }
       tick();
+    }
+
+    byId('test-collapse').addEventListener('click', () => {
+      testBar.classList.add('hidden');
+      testFab.classList.remove('hidden');
+    });
+    testFab.addEventListener('click', () => {
+      testFab.classList.add('hidden');
+      testBar.classList.remove('hidden');
     });
 
-    document.querySelectorAll('[data-sim-beers]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const count = Number(btn.dataset.simBeers);
-        checkedBeers = new Set(BEER_SLOTS.slice(0, count).map(b => b.id));
-        if (count === 0) {
-          extras = { beer: 0, tuske: 0 };
-          saveExtras();
-        }
-        saveBeers();
-        renderBeerCounter();
-        lastRouteSignature = '';
-        tick();
-      });
+    byId('test-presets').addEventListener('click', e => {
+      const btn = e.target.closest('[data-sim]');
+      if (!btn) return;
+      applySimTime(btn.dataset.sim, true);
+    });
+
+    testSlider.addEventListener('input', () => {
+      applySimTime(minToHHMM(Number(testSlider.value)), false);
+    });
+
+    const testBeerSlider = byId('test-beer-slider');
+    const testBeerVal = byId('test-beer-val');
+    testBeerSlider.value = checkedBeers.size;
+    testBeerVal.textContent = `${checkedBeers.size}/9`;
+
+    testBeerSlider.addEventListener('input', () => {
+      const count = Number(testBeerSlider.value);
+      testBeerVal.textContent = `${count}/9`;
+      checkedBeers = new Set(BEER_SLOTS.slice(0, count).map(b => b.id));
+      if (count === 0) {
+        extras = { beer: 0, tuske: 0 };
+        saveExtras();
+      }
+      saveBeers();
+      renderBeerCounter();
+      lastRouteSignature = '';
+      tick();
     });
 
     byId('test-delay-plus').addEventListener('click', () => adjustDelay(5));
@@ -2305,6 +2404,9 @@
     byId('test-reset-all').addEventListener('click', () => {
       testOffsetMs = 0;
       activeSimPreset = 'real';
+      testSlider.value = 645;
+      testBeerSlider.value = 0;
+      testBeerVal.textContent = '0/9';
       checkedBeers.clear();
       extras = { beer: 0, tuske: 0 };
       delayMap = {};
