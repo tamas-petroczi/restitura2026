@@ -137,7 +137,7 @@
       <td><strong>Kistelek</strong></td>
       <td>13:04 · IC 725</td>
       <td>14:05 · IC 735</td>
-      <td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=presszo+Kisteleki+Ifjusagi+Haz+Kistelek" target="_blank" rel="noopener">Presszó (Ifjúsági Ház mellett)<span aria-hidden="true"> ↗</span></a><small>Kistelek, Kossuth tér / Ifjúsági Ház környéke</small></td>
+      <td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kisteleki+Ifj%C3%BAs%C3%A1gi+H%C3%A1z%2C+Kistelek" target="_blank" rel="noopener">Presszó (Ifjúsági Ház mellett)<span aria-hidden="true"> ↗</span></a><small>Kistelek, Kossuth tér / Ifjúsági Ház környéke</small></td>
       <td>Kb. 1 236 m · 15 perc</td>
       <td>26 perc</td>
       <td>—</td>
@@ -275,9 +275,12 @@
       const passed = document.getElementById('live-passed');
       const next = document.getElementById('live-next');
       const fmt = d => d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' });
-      function update() {
+      function updateClock() {
         const now = new Date();
         clock.textContent = `A készülék helyi ideje: ${now.toLocaleString('hu-HU')}`;
+      }
+      function update() {
+        const now = new Date();
         const day = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
         if (day !== date) {
           status.textContent = day < date ? 'A túra még nem kezdődött el.' : 'A tervezett túra már véget ért.';
@@ -315,7 +318,9 @@
           }
         }
       }
+      updateClock();
       update();
+      setInterval(updateClock, 1000);
       setInterval(update, 15000);
     })();
   </script>
