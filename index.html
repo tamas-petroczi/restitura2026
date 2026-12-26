@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Resti túra Szegedtől Ceglédig, 2026. december 29-én." name="description"/>
+<meta content="Resti túra Szegedtől Ceglédig, 2026. december 29-én." name="description"/>\n<meta content="#173b5e" name="theme-color"/>\n<link href="manifest.webmanifest" rel="manifest"/>
 <title>Resti túra · Szeged–Cegléd</title>
 <style>
     :root {
@@ -65,7 +65,22 @@
     .live-grid > div { background:white; border:1px solid var(--line); border-radius:10px; padding:12px; }
     .live-label { display:block; color:var(--muted); font-size:.78rem; margin-bottom:5px; }
     .live-grid strong { display:block; }
-    footer { margin-top: 28px; color: var(--muted); font-size: .82rem; }
+
+    .countdown-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:12px; }
+    .countdown { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; }
+    .countdown strong { display:block; font-size:1.2rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .action-btn { display:inline-block; border:1px solid #b8cce0; border-radius:9px; padding:8px 11px; background:#fff; color:var(--accent); font:inherit; font-weight:650; text-decoration:none; cursor:pointer; }
+    .action-btn.primary { background:#245b8f; color:#fff; border-color:#245b8f; }
+    .delay-panel { margin-top:12px; padding:12px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+    .delay-panel label { font-size:.9rem; font-weight:650; display:block; margin-bottom:6px; }
+    .delay-panel input { width:95px; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; }
+    .delay-status { margin:8px 0 0; font-size:.9rem; color:var(--muted); }
+    .route-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+    .route-links a { font-size:.78rem; }
+    .offline-pill { font-size:.78rem; color:var(--muted); }
+    @media print { .actions,.delay-panel { display:none !important; } }
+\n    footer { margin-top: 28px; color: var(--muted); font-size: .82rem; }
     @media (max-width: 650px) {
       .wrap { padding: 14px 10px 36px; }
       header { padding: 22px 18px; }
@@ -90,7 +105,7 @@
 <span class="chip">6 óra 35 perc · 11:37–18:12</span>
 <span class="chip">Kárpátia-koncert · 20:00</span>
 </div>
-</header>
+<p class="date" style="margin-top:12px">Tipp: Androidon a böngésző menüjéből válaszd a „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz” lehetőséget.</p></header>
 <section aria-live="polite" class="live-section">
 <div class="card live-card">
 <div class="live-head"><h2>Élő útikövetés</h2><span class="live-indicator"><span class="live-dot"></span> A készülék órája alapján</span></div>
@@ -100,7 +115,22 @@
 <div><span class="live-label">Már magunk mögött hagytuk</span><strong id="live-passed">—</strong></div>
 <div><span class="live-label">Aktuális / következő állomás</span><strong id="live-next">—</strong></div>
 </div>
-<p class="note">Az állapot a telefon vagy számítógép helyi órájából számol, nem valós idejű MÁV-adat. Késés esetén a kijelzett állomás eltérhet a ténylegestől.</p>
+<div class="countdown-grid">
+<div class="countdown"><span class="live-label">Következő indulásig</span><strong id="next-countdown">—</strong></div>
+<div class="countdown"><span class="live-label">Kárpátia-koncertig</span><strong id="concert-countdown">—</strong></div>
+</div>
+<div class="delay-panel">
+<label for="delay-minutes">Tényleges késés korrekciója (perc)</label>
+<input id="delay-minutes" max="180" min="-30" step="1" type="number" value="0"/>
+<button class="action-btn" id="apply-delay" type="button">Késés alkalmazása</button>
+<p class="delay-status" id="delay-status">A menetrend szerinti időpontok alapján követünk. A késést itt kézzel is beállíthatjátok.</p>
+</div>
+<div class="actions">
+<a class="action-btn primary" href="https://emma.mav.hu/" rel="noopener" target="_blank">MÁV EMMA · élő késések ↗</a>
+<a class="action-btn" href="https://vonatinfo.mav.hu/" rel="noopener" target="_blank">MÁV Vonatinfó ↗</a>
+</div>
+<p class="note">A MÁV élő adatait külön megnyithatjátok az EMMA térképen. A GitHub Pages-en futó, szerver nélküli oldal nem tud megbízhatóan közvetlenül lekérdezni minden MÁV-késési adatot: az adatkapcsolat nem hivatalosan dokumentált, és böngészőből kereszt-domain korlátozásba ütközhet. Ezért a követéshez kézi késéskorrekció is rendelkezésre áll; a MÁV EMMA az elsődleges élő forrás.</p>
+<p class="offline-pill" id="offline-status">Offline gyorsítótár ellenőrzése…</p>
 </div>
 </section>
 <section>
@@ -116,7 +146,7 @@
 <td><strong>Szeged</strong></td>
 <td>—</td>
 <td>11:37 · IC 715</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Szeged+vas%C3%BAt%C3%A1llom%C3%A1s+resti" rel="noopener" target="_blank">Szegedi vasúti resti<span aria-hidden="true"> ↗</span></a><small>A vasútállomás épületében</small></td>
+<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Szeged+vas%C3%BAt%C3%A1llom%C3%A1s+resti" rel="noopener" target="_blank">Szegedi vasúti resti<span aria-hidden="true"> ↗</span></a><small>A vasútállomás épületében</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
 <td>0 m · helyben, az állomás épületében</td>
 <td>—</td>
 <td>1 sör</td>
@@ -126,7 +156,7 @@
 <td><strong>Szatymaz</strong></td>
 <td>11:51 · IC 715</td>
 <td>12:52 · IC 725</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=100+Eves+Fogado+Vas+utca+3-5+Szatymaz" rel="noopener" target="_blank">100 Éves Fogadó<span aria-hidden="true"> ↗</span></a><small>Szatymaz, Vasút utca 3–5.</small></td>
+<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=100+Eves+Fogado+Vas+utca+3-5+Szatymaz" rel="noopener" target="_blank">100 Éves Fogadó<span aria-hidden="true"> ↗</span></a><small>Szatymaz, Vasút utca 3–5.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Szatymaz%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=100%20%C3%89ves%20Fogad%C3%B3%2C%20Szatymaz&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
 <td>Az állomással szemben · kb. 1 perc</td>
 <td>50 perc</td>
 <td>—</td>
@@ -136,7 +166,7 @@
 <td><strong>Kistelek</strong></td>
 <td>13:04 · IC 725</td>
 <td>14:05 · IC 735</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kisteleki+Ifj%C3%BAs%C3%A1gi+H%C3%A1z%2C+Kistelek" rel="noopener" target="_blank">Presszó (Ifjúsági Ház mellett)<span aria-hidden="true"> ↗</span></a><small>Kistelek, Kossuth tér / Ifjúsági Ház környéke</small></td>
+<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kisteleki+Ifj%C3%BAs%C3%A1gi+H%C3%A1z%2C+Kistelek" rel="noopener" target="_blank">Presszó (Ifjúsági Ház mellett)<span aria-hidden="true"> ↗</span></a><small>Kistelek, Kossuth tér / Ifjúsági Ház környéke</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kistelek%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Kisteleki%20Ifj%C3%BAs%C3%A1gi%20H%C3%A1z%2C%20Kistelek&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
 <td>Kb. 1 236 m · 15 perc</td>
 <td>26 perc</td>
 <td>—</td>
@@ -146,7 +176,7 @@
 <td><strong>Kiskunfélegyháza</strong></td>
 <td>14:26 · IC 735</td>
 <td>15:30 · IC 703</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Akvarium+Bufe+Majsai+ut+5+Kiskunfelegyhaza" rel="noopener" target="_blank">Akvárium Büfé<span aria-hidden="true"> ↗</span></a><small>Kiskunfélegyháza, Majsai út 5.</small></td>
+<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Akvarium+Bufe+Majsai+ut+5+Kiskunfelegyhaza" rel="noopener" target="_blank">Akvárium Büfé<span aria-hidden="true"> ↗</span></a><small>Kiskunfélegyháza, Majsai út 5.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kiskunf%C3%A9legyh%C3%A1za%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Akv%C3%A1rium%20B%C3%BCf%C3%A9%2C%20Kiskunf%C3%A9legyh%C3%A1za&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
 <td>Kb. 350 m · 5 perc</td>
 <td>46 perc összesen<small>Opcionálisan: kb. 30 perc taxi + 10–15 perc sörözés</small></td>
 <td>—</td>
@@ -156,7 +186,7 @@
 <td><strong>Kecskemét</strong></td>
 <td>15:46 · IC 703</td>
 <td>16:48 · IC 713</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Buszos+Kocsma+Bethlen+korut+10+Kecskemet" rel="noopener" target="_blank">Buszos Kocsma<span aria-hidden="true"> ↗</span></a><small>Kecskemét, Bethlen körút 10.</small></td>
+<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Buszos+Kocsma+Bethlen+korut+10+Kecskemet" rel="noopener" target="_blank">Buszos Kocsma<span aria-hidden="true"> ↗</span></a><small>Kecskemét, Bethlen körút 10.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kecskem%C3%A9t%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Buszos%20Kocsma%2C%20Kecskem%C3%A9t&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
 <td>264 m · 3 perc</td>
 <td>48 perc</td>
 <td>—</td>
@@ -166,7 +196,7 @@
 <td><strong>Nagykőrös</strong></td>
 <td>16:59 · IC 713</td>
 <td>18:00 · IC 723</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Godor+Music+Pub+Kossuth+Lajos+ut+103+Nagykoros" rel="noopener" target="_blank">Gödör Music Pub<span aria-hidden="true"> ↗</span></a><small>Nagykőrös, Kossuth Lajos út 103.</small></td>
+<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Godor+Music+Pub+Kossuth+Lajos+ut+103+Nagykoros" rel="noopener" target="_blank">Gödör Music Pub<span aria-hidden="true"> ↗</span></a><small>Nagykőrös, Kossuth Lajos út 103.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nagyk%C5%91r%C3%B6s%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=G%C3%B6d%C3%B6r%20Music%20Pub%2C%20Nagyk%C5%91r%C3%B6s&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
 <td>171 m · 2 perc</td>
 <td>48 perc</td>
 <td>1 sör</td>
@@ -176,7 +206,7 @@
 <td><strong>Cegléd</strong></td>
 <td>18:12 · IC 723</td>
 <td>—</td>
-<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Robi+Falatozo+Mozdony+utca+25+Cegled" rel="noopener" target="_blank">Robi Falatozó<span aria-hidden="true"> ↗</span></a><small>Cegléd, Mozdony utca 25.</small></td>
+<td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Robi+Falatozo+Mozdony+utca+25+Cegled" rel="noopener" target="_blank">Robi Falatozó<span aria-hidden="true"> ↗</span></a><small>Cegléd, Mozdony utca 25.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cegl%C3%A9d%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Robi%20Falatoz%C3%B3%2C%20Cegl%C3%A9d&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
 <td>85 m · 1 perc</td>
 <td>—</td>
 <td>—</td>
@@ -205,10 +235,10 @@
 <p><strong>Taxi rendelése:</strong> már Kistelekről induláskor, 14:05-kor telefonáljatok, és kérjetek felvételt a kiskunfélegyházi vasútállomáshoz.</p>
 <p><strong>Fontos:</strong> 14:26-kor érkeztek, a következő vonat 15:30-kor indul. A 30 perc taxi és a 10–15 perc sörözés együtt 40–45 perc, így csak kb. 1–6 perc tartalék marad. Ezt nagyon feszes programként kezeljétek: a taxi menetidejét előre egyeztessétek, és a 15:30-as vonat elérését tartsátok elsődlegesnek. Ha a taxi késik vagy a menetidő hosszabb, hagyjátok ki a temetői kitérőt.</p>
 <div class="taxi-list" style="margin-top:12px">
-<div class="taxi">3G Turbo Taxi<br/><a href="tel:+36202668660">+36 20 266 8660</a></div>
-<div class="taxi">Gery a Taxi-s<br/><a href="tel:+36703819100">+36 70 381 9100</a></div>
-<div class="taxi">Taxi7<br/><a href="tel:+36703771717">+36 70 377 1717</a></div>
-<div class="taxi">Tuti Taxi<br/><a href="tel:+36706004463">+36 70 600 4463</a></div>
+<div class="taxi">3G Turbo Taxi<br/><a class="action-btn" href="tel:+36202668660">+36 20 266 8660</a></div>
+<div class="taxi">Gery a Taxi-s<br/><a class="action-btn" href="tel:+36703819100">+36 70 381 9100</a></div>
+<div class="taxi">Taxi7<br/><a class="action-btn" href="tel:+36703771717">+36 70 377 1717</a></div>
+<div class="taxi">Tuti Taxi<br/><a class="action-btn" href="tel:+36706004463">+36 70 600 4463</a></div>
 </div>
 <p class="note">A telefonszámok korábban összegyűjtött nyilvános helyi elérhetőségek; a működést, szabad kapacitást, árat és felvételi pontot indulás előtt telefonon ellenőrizzétek.</p>
 </div>
@@ -251,72 +281,91 @@
       A sétaidők becslések. A vendéglátóhelyek és pénztárak nyitvatartása változhat; indulás előtt érdemes ellenőrizni.
     </footer>
 </main>
+
 <script>
-    (() => {
-      const date = '2026-12-29';
-      const stops = [
-        { name: 'Szeged', depart: '11:37', train: 'IC 715' },
-        { name: 'Szatymaz', arrive: '11:51', depart: '12:52', train: 'IC 725' },
-        { name: 'Kistelek', arrive: '13:04', depart: '14:05', train: 'IC 735' },
-        { name: 'Kiskunfélegyháza', arrive: '14:26', depart: '15:30', train: 'IC 703' },
-        { name: 'Kecskemét', arrive: '15:46', depart: '16:48', train: 'IC 713' },
-        { name: 'Nagykőrös', arrive: '16:59', depart: '18:00', train: 'IC 723' },
-        { name: 'Cegléd', arrive: '18:12' }
-      ];
-      const at = time => new Date(`${date}T${time}:00`);
-      const clock = document.getElementById('live-clock');
-      const status = document.getElementById('live-status');
-      const passed = document.getElementById('live-passed');
-      const next = document.getElementById('live-next');
-      const fmt = d => d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' });
-      function updateClock() {
-        const now = new Date();
-        clock.textContent = `A készülék helyi ideje: ${now.toLocaleString('hu-HU')}`;
+(() => {
+  const date = '2026-12-29';
+  const stops = [
+    { name:'Szeged', depart:'11:37', train:'IC 715' },
+    { name:'Szatymaz', arrive:'11:51', depart:'12:52', train:'IC 725' },
+    { name:'Kistelek', arrive:'13:04', depart:'14:05', train:'IC 735' },
+    { name:'Kiskunfélegyháza', arrive:'14:26', depart:'15:30', train:'IC 703' },
+    { name:'Kecskemét', arrive:'15:46', depart:'16:48', train:'IC 713' },
+    { name:'Nagykőrös', arrive:'16:59', depart:'18:00', train:'IC 723' },
+    { name:'Cegléd', arrive:'18:12' }
+  ];
+  const byId = id => document.getElementById(id);
+  const at = (time, delay=0) => new Date(`${date}T${time}:00`).getTime() + delay*60000;
+  const fmtDuration = ms => {
+    if (ms <= 0) return 'most';
+    const sec = Math.floor(ms/1000), h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+    return h ? `${h} ó ${m} p` : m ? `${m} p ${s} mp` : `${s} mp`;
+  };
+  let delay = Number(localStorage.getItem('resti-delay-min') || 0);
+  byId('delay-minutes').value = delay;
+  byId('apply-delay').addEventListener('click', () => {
+    delay = Math.max(-30, Math.min(180, Number(byId('delay-minutes').value || 0)));
+    localStorage.setItem('resti-delay-min', String(delay));
+    byId('delay-status').textContent = `Kézi késéskorrekció alkalmazva: ${delay > 0 ? '+' : ''}${delay} perc.`;
+    update();
+  });
+  const clock = byId('live-clock'), status=byId('live-status'), passed=byId('live-passed'), next=byId('live-next');
+  function updateClock() {
+    clock.textContent = `A készülék helyi ideje: ${new Date().toLocaleString('hu-HU')}`;
+  }
+  function update() {
+    const now=Date.now(), day=new Date().toLocaleDateString('en-CA');
+    const shift = delay*60000;
+    const start=at(stops[0].depart,delay), end=at(stops[6].arrive,delay);
+    const concert = new Date(`${date}T20:00:00`).getTime();
+    const concertOpen = new Date(`${date}T18:30:00`).getTime();
+    byId('concert-countdown').textContent = now < concert ? fmtDuration(concert-now) : 'A koncert elkezdődött / véget ért';
+    const completed = stops.filter((s,i) => {
+      const t=s.depart || s.arrive;
+      return now >= at(t,delay);
+    });
+    passed.textContent = completed.length ? completed.map(s=>s.name).join(' · ') : 'Még egyik állomást sem';
+    if (day < date) {
+      status.textContent='Indulás előtt'; next.textContent=`Szeged · indulás ${stops[0].depart}`;
+      byId('next-countdown').textContent=fmtDuration(start-now); return;
+    }
+    if (day > date || now >= end) {
+      status.textContent='A tervezett túra véget ért.'; next.textContent='Nincs következő állomás';
+      byId('next-countdown').textContent='—'; return;
+    }
+    if (now < start) {
+      status.textContent='Indulás előtt'; next.textContent=`Szeged · indulás ${stops[0].depart}`;
+      byId('next-countdown').textContent=fmtDuration(start-now); return;
+    }
+    let found=false;
+    for(let i=1;i<stops.length;i++){
+      const s=stops[i], arr=at(s.arrive,delay), dep=s.depart?at(s.depart,delay):null;
+      if(now>=arr && (!dep || now<dep)){
+        status.textContent=`Most ${s.name} állomáson vagytok${dep?` · tervezett indulás ${new Date(dep).toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'})}`:''}`;
+        const n=stops[i+1];
+        next.textContent=n?`${n.name} · érkezés ${n.arrive}`:'Cegléd · végállomás';
+        const departure=dep || arr;
+        byId('next-countdown').textContent=dep?fmtDuration(dep-now):'Megérkeztetek';
+        found=true; break;
       }
-      function update() {
-        const now = new Date();
-        const day = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-        if (day !== date) {
-          status.textContent = day < date ? 'A túra még nem kezdődött el.' : 'A tervezett túra már véget ért.';
-          passed.textContent = day < date ? 'Még egyik állomást sem' : 'Szeged · Szatymaz · Kistelek · Kiskunfélegyháza · Kecskemét · Nagykőrös · Cegléd';
-          next.textContent = day < date ? `Szeged · indulás ${stops[0].depart}` : 'Nincs következő állomás';
-          return;
-        }
-        const start = at(stops[0].depart);
-        const end = at(stops[stops.length-1].arrive);
-        const completed = stops.filter((s,i) => i === 0 ? now >= at(s.depart) : s.depart ? now >= at(s.depart) : now >= at(s.arrive));
-        passed.textContent = completed.length ? completed.map(s=>s.name).join(' · ') : 'Még egyik állomást sem';
-        if (now < start) {
-          status.textContent = 'Indulás előtt';
-          next.textContent = `Szeged · indulás ${stops[0].depart}`;
-          return;
-        }
-        if (now >= end) {
-          status.textContent = 'Megérkeztetek Ceglédre – a túra véget ért.';
-          next.textContent = 'Nincs következő állomás';
-          return;
-        }
-        for (let i=1; i<stops.length; i++) {
-          const s=stops[i];
-          const arrival=at(s.arrive);
-          const departure=s.depart ? at(s.depart) : null;
-          if (now >= arrival && (!departure || now < departure)) {
-            status.textContent = `Most ${s.name} állomáson vagytok${departure ? ` · indulás ${s.depart}` : ''}.`;
-            next.textContent = i+1 < stops.length ? `${stops[i+1].name} · érkezés ${stops[i+1].arrive}` : 'Cegléd – végállomás';
-            return;
-          }
-          if (now < arrival) {
-            status.textContent = `Úton ${stops[i-1].name} és ${s.name} között.`;
-            next.textContent = `${s.name} · várható érkezés ${s.arrive}`;
-            return;
-          }
-        }
+      if(now<arr){
+        status.textContent=`Úton ${stops[i-1].name} és ${s.name} között.`;
+        next.textContent=`${s.name} · menetrend szerinti érkezés ${s.arrive}`;
+        byId('next-countdown').textContent=fmtDuration(arr-now);
+        found=true; break;
       }
-      updateClock();
-      update();
-      setInterval(updateClock, 1000);
-      setInterval(update, 15000);
-    })();
-  </script>
+    }
+    if(!found){status.textContent='A következő állomás meghatározása nem sikerült.';}
+    if(now>=concertOpen && now<concert) byId('concert-countdown').textContent=`Kapunyitás óta · ${fmtDuration(concert-now)} a kezdésig`;
+  }
+  updateClock(); update(); setInterval(updateClock,1000); setInterval(update,1000);
+
+  const off=byId('offline-status');
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./sw.js').then(()=>off.textContent='Offline mód: gyorsítótár bekapcsolva (az élő késéshez internet kell).')
+      .catch(()=>off.textContent='Offline gyorsítótár nem érhető el ezen a megnyitási módon.');
+  } else off.textContent='Ez a böngésző nem támogatja az offline gyorsítótárat.';
+})();
+</script>
 </body>
 </html>
