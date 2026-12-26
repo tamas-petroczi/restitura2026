@@ -4,7 +4,9 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Resti túra Szegedtől Ceglédig, 2026. december 29-én." name="description"/>\n<meta content="#173b5e" name="theme-color"/>\n<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="Resti túra Szegedtől Ceglédig, 2026. december 29-én." name="description"/>
+<meta content="#173b5e" name="theme-color"/>
+<link href="manifest.webmanifest" rel="manifest"/>
 <title>Resti túra · Szeged–Cegléd</title>
 <style>
     :root {
@@ -80,7 +82,8 @@
     .route-links a { font-size:.78rem; }
     .offline-pill { font-size:.78rem; color:var(--muted); }
     @media print { .actions,.delay-panel { display:none !important; } }
-\n    footer { margin-top: 28px; color: var(--muted); font-size: .82rem; }
+
+    footer { margin-top: 28px; color: var(--muted); font-size: .82rem; }
     @media (max-width: 650px) {
       .wrap { padding: 14px 10px 36px; }
       header { padding: 22px 18px; }
@@ -156,10 +159,11 @@
 </div>
 <div class="delay-panel"><label for="delay-minutes">Vonatkésés korrekciója</label><div class="delay-stepper"><button aria-label="Késés csökkentése 5 perccel" class="action-btn" id="delay-minus" type="button">− 5 perc</button><output aria-live="polite" id="delay-minutes">0 perc</output><button aria-label="Késés növelése 5 perccel" class="action-btn" id="delay-plus" type="button">+ 5 perc</button></div><p class="delay-status" id="delay-status">A gombokkal 5 percenként módosíthatjátok a menetrendet. A beállítás megmarad ezen a készüléken.</p></div>
 <div class="actions">
-<a class="action-btn primary" href="https://emma.mav.hu/" rel="noopener" target="_blank">MÁV EMMA · élő késések ↗</a>
+<a class="action-btn primary" id="next-train-lookup" href="https://mavplusz.hu/#/?searchString=Ic%20715" rel="noopener" target="_blank">Következő vonat késése · MÁVPlusz ↗</a>
+<a class="action-btn" href="https://emma.mav.hu/" rel="noopener" target="_blank">MÁV EMMA · élő térkép ↗</a>
 <a class="action-btn" href="https://vonatinfo.mav.hu/" rel="noopener" target="_blank">MÁV Vonatinfó ↗</a>
 </div>
-<p class="note">A MÁV élő adatait külön megnyithatjátok az EMMA térképen. A GitHub Pages-en futó, szerver nélküli oldal nem tud megbízhatóan közvetlenül lekérdezni minden MÁV-késési adatot: az adatkapcsolat nem hivatalosan dokumentált, és böngészőből kereszt-domain korlátozásba ütközhet. Ezért a követéshez kézi késéskorrekció is rendelkezésre áll; a MÁV EMMA az elsődleges élő forrás.</p>
+<p class="note">A „Késés lekérdezése” gomb a MÁVPluszt nyitja meg, a következő vagy éppen igénybe vett vonat járatszámával előre kitöltött kereséssel. A késési adatot a MÁVPlusz felületén ellenőrizzétek; az oldal nem olvassa ki automatikusan a MÁVPlusz eredményét.</p>
 <p class="offline-pill" id="offline-status">Offline gyorsítótár ellenőrzése…</p>
 </div>
 </section>
@@ -352,6 +356,13 @@
   });
   renderDelay();
   const clock = byId('live-clock'), status=byId('live-status'), passed=byId('live-passed'), next=byId('live-next');
+  const trainLookup = byId('next-train-lookup');
+  function setTrainLookup(train) {
+    const normalized = (train || 'IC 715').replace(/\\s+/g, ' ').trim();
+    trainLookup.href = `https://mavplusz.hu/#/?searchString=${encodeURIComponent(normalized).replace(/%20/g, '%20')}`;
+    trainLookup.textContent = `Késés lekérdezése · ${normalized} ↗`;
+  }
+  setTrainLookup(stops[0].train);
   function updateClock() {
     clock.textContent = `A készülék helyi ideje: ${new Date().toLocaleString('hu-HU')}`;
   }
@@ -368,6 +379,7 @@
     });
     passed.textContent = completed.length ? completed.map(s=>s.name).join(' · ') : 'Még egyik állomást sem';
     if (day < date) {
+      setTrainLookup(stops[0].train);
       status.textContent='Indulás előtt'; next.textContent=`Szeged · indulás ${stops[0].depart}`;
       byId('next-countdown').textContent=fmtDuration(start-now); return;
     }
@@ -376,6 +388,7 @@
       byId('next-countdown').textContent='—'; return;
     }
     if (now < start) {
+      setTrainLookup(stops[0].train);
       status.textContent='Indulás előtt'; next.textContent=`Szeged · indulás ${stops[0].depart}`;
       byId('next-countdown').textContent=fmtDuration(start-now); return;
     }
@@ -384,6 +397,7 @@
       const s=stops[i], arr=at(s.arrive,delay), dep=s.depart?at(s.depart,delay):null;
       if(now>=arr && (!dep || now<dep)){
         status.textContent=`Most ${s.name} állomáson vagytok${dep?` · tervezett indulás ${new Date(dep).toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'})}`:''}`;
+        setTrainLookup(s.train || stops[i-1].train);
         const n=stops[i+1];
         next.textContent=n?`${n.name} · érkezés ${n.arrive}`:'Cegléd · végállomás';
         const departure=dep || arr;
@@ -392,6 +406,7 @@
       }
       if(now<arr){
         status.textContent=`Úton ${stops[i-1].name} és ${s.name} között.`;
+        setTrainLookup(stops[i-1].train);
         next.textContent=`${s.name} · menetrend szerinti érkezés ${s.arrive}`;
         byId('next-countdown').textContent=fmtDuration(arr-now);
         found=true; break;
