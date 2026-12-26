@@ -1260,9 +1260,10 @@
           <div class="hero-stat-val tabnum" id="live-stat-val">—</div>
         </div>
       </div>
-      <div class="hero-actions">
+      <div class="hero-actions" id="live-hero-actions">
         <a class="hero-btn" id="live-map-btn" href="#" rel="noopener" target="_blank">Térkép ↗</a>
         <a class="hero-btn" id="live-walk-btn" href="#" rel="noopener" target="_blank">Gyalog ↗</a>
+        <a class="hero-btn hidden" id="live-extra-map-btn" href="https://www.google.com/maps/place/46%C2%B043'18.1%22N+19%C2%B050'30.0%22E/@46.7202952,19.8404251,17z/data=!4m12!1m7!3m6!1s0x4743eb759666bbfd:0xfe7d2afe7531f357!2zRmVsc8WRdGVtZXTFkQ!8m2!3d46.7202952!4d19.8430054!16s%2Fg%2F11v0zqxzyk!3m3!8m2!3d46.721694!4d19.841667?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" rel="noopener" target="_blank">Felsőtemető ↗</a>
         <a class="hero-btn primary" id="live-mav-btn" href="https://mavplusz.hu/#/?searchString=IC%20715" rel="noopener" target="_blank">Késés ↗</a>
       </div>
     </div>
@@ -1382,7 +1383,7 @@
     <article class="card">
       <span class="tag amber">Fakultatív program · Kiskunfélegyháza</span>
       <h2>Felsőtemető taxival</h2>
-      <p><strong>Helyszín:</strong> <a class="inline-link" href="https://maps.app.goo.gl/w54zXBSep62oSTFp7?g_st=ac" rel="noopener" target="_blank">Felsőtemető – Google Maps ↗</a></p>
+      <p><strong>Helyszín:</strong> <a class="inline-link" href="https://www.google.com/maps/place/46%C2%B043'18.1%22N+19%C2%B050'30.0%22E/@46.7202952,19.8404251,17z/data=!4m12!1m7!3m6!1s0x4743eb759666bbfd:0xfe7d2afe7531f357!2zRmVsc8WRdGVtZXTFkQ!8m2!3d46.7202952!4d19.8430054!16s%2Fg%2F11v0zqxzyk!3m3!8m2!3d46.721694!4d19.841667?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" rel="noopener" target="_blank">Felsőtemető – Google Maps ↗</a></p>
       <p><strong>Tájékozódási pont:</strong> a ravatalozó előtt, a jobb oldalon keressétek az urnás sírokat, kissé diagonális irányban.</p>
       <p><strong>A 46 perces teljes kiskunfélegyházi megállóból:</strong> kb. 30 percet szánjatok a taxira a vasútállomás–Felsőtemető–Akvárium Büfé útvonalon, és 10–15 percet egy gyors sörözésre az Akvárium Büfében. A taxival egyeztessétek előre a visszajutást a vasútállomásra is.</p>
       <p><strong>Taxi rendelése:</strong> már Kistelekről induláskor, 14:05-kor telefonáljatok, és kérjetek felvételt a kiskunfélegyházi vasútállomáshoz.</p>
@@ -2310,8 +2311,23 @@
       }
       if (lastStopIdx !== st.stopIdx) {
         lastStopIdx = st.stopIdx;
-        byId('live-map-btn').href = stop.mapUrl;
-        byId('live-walk-btn').href = stop.walkUrl;
+        const mapBtn = byId('live-map-btn');
+        const walkBtn = byId('live-walk-btn');
+        const extraMapBtn = byId('live-extra-map-btn');
+        const actionsWrap = byId('live-hero-actions');
+        mapBtn.href = stop.mapUrl;
+        walkBtn.href = stop.walkUrl;
+        if (stop.taxiFlag) {
+          actionsWrap.classList.add('two');
+          mapBtn.textContent = 'Kocsma térkép ↗';
+          walkBtn.textContent = 'Kocsma gyalog ↗';
+          extraMapBtn.classList.remove('hidden');
+        } else {
+          actionsWrap.classList.remove('two');
+          mapBtn.textContent = 'Térkép ↗';
+          walkBtn.textContent = 'Gyalog ↗';
+          extraMapBtn.classList.add('hidden');
+        }
       }
       const liveMav = byId('live-mav-btn');
       liveMav.href = mavUrl(st.activeTrain);
