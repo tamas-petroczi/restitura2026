@@ -53,6 +53,17 @@
     .taxi { padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: white; }
     .taxi a { color: var(--accent); text-decoration: none; font-weight: 650; }
     .callout { padding: 15px 17px; border-left: 4px solid #c58b32; border-radius: 8px; background: #fff8eb; }
+    .live-card { border: 1px solid #c7d8e8; background: linear-gradient(135deg, #fff, #f1f7fc); }
+    .live-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+    .live-head h2 { margin:0; }
+    .live-indicator { color:var(--muted); font-size:.78rem; display:inline-flex; align-items:center; gap:7px; }
+    .live-dot { width:8px; height:8px; border-radius:50%; background:#23945f; display:inline-block; }
+    .live-clock { font-size:1.05rem; font-weight:700; margin:12px 0 4px !important; }
+    .live-status { font-size:1.15rem; font-weight:750; margin:0 0 14px !important; }
+    .live-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; }
+    .live-grid > div { background:white; border:1px solid var(--line); border-radius:10px; padding:12px; }
+    .live-label { display:block; color:var(--muted); font-size:.78rem; margin-bottom:5px; }
+    .live-grid strong { display:block; }
     footer { margin-top: 28px; color: var(--muted); font-size: .82rem; }
     @media (max-width: 650px) {
       .wrap { padding: 14px 10px 36px; }
@@ -80,6 +91,19 @@
       </div>
     </header>
 
+    <section class="live-section" aria-live="polite">
+      <div class="card live-card">
+        <div class="live-head"><h2>Élő útikövetés</h2><span class="live-indicator"><span class="live-dot"></span> A készülék órája alapján</span></div>
+        <p id="live-clock" class="live-clock">Helyi idő betöltése…</p>
+        <p id="live-status" class="live-status">Az út állapota betöltés alatt.</p>
+        <div class="live-grid">
+          <div><span class="live-label">Már magunk mögött hagytuk</span><strong id="live-passed">—</strong></div>
+          <div><span class="live-label">Aktuális / következő állomás</span><strong id="live-next">—</strong></div>
+        </div>
+        <p class="note">Az állapot a telefon vagy számítógép helyi órájából számol, nem valós idejű MÁV-adat. Késés esetén a kijelzett állomás eltérhet a ténylegestől.</p>
+      </div>
+    </section>
+
     <section>
       <h2>Útvonal és megállók</h2>
       <div class="table-card">
@@ -93,7 +117,7 @@
       <td><strong>Szeged</strong></td>
       <td>—</td>
       <td>11:37 · IC 715</td>
-      <td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Matyas+Sorozo+Apaca+utca+28+Szeged" target="_blank" rel="noopener">Mátyás Söröző<span aria-hidden="true"> ↗</span></a><small>Szeged, Apáca utca 28.</small></td>
+      <td><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=vasuti+resti+Szeged" target="_blank" rel="noopener">Szegedi vasúti resti<span aria-hidden="true"> ↗</span></a><small>Kezdés a vasútállomás restijében</small></td>
       <td>382 m · kb. 5 perc</td>
       <td>—</td>
       <td>1 sör</td>
@@ -165,11 +189,22 @@
     </section>
 
     <section>
+      <h2>Jegyvásárlás és útmegszakítás</h2>
+      <div class="card">
+        <p><strong>Szegeden, indulás előtt</strong> vegyétek meg a Szeged–Cegléd menetjegyet, és már a pénztárnál jelezzétek, hogy az utazást minden közbenső érkezési állomáson meg akarjátok szakítani. Kérjétek, hogy ezt a jegyen / szükséges bejelentésen rögzítsék.</p>
+        <p><strong>Ha egy megállóhelyen nincs nyitva pénztár:</strong> még a leszállás előtt szóljatok a vonat jegyvizsgálójának, és kérjétek az útmegszakítás igazolását. Ne csak utólag próbáljátok intézni: az igazolás elmulasztása a továbbutazást érvénytelenné teheti.</p>
+        <p class="note">Fontos: a MÁV szabályai szerint a jegyvásárláskor előre bejelentett útmegszakítást rögzíteni kell. Az általános szabály szerint a jegyet leszállás előtt a jegyvizsgálóval, vagy leszállás után egy órán belül az állomás ügyeletes alkalmazottjával kell igazoltatni, ha az útmegszakítás nem volt előre bejelentve. Az elektronikus jegyeknél külön korlátozás lehet, ezért ehhez a túrához a pénztárnál kérjetek kifejezetten megfelelő, útmegszakításra alkalmas jegyet. <a href="https://www.mavcsoport.hu/mav-szemelyszallitas/belfoldi-utazas/vasuti-utazasi-feltetelek-kivonata" target="_blank" rel="noopener">MÁV – vasúti utazási feltételek ↗</a></p>
+      </div>
+    </section>
+
+    <section>
       <h2>Fakultatív program · Kiskunfélegyháza</h2>
       <div class="card">
         <span class="tag">Opcionális kitérő</span>
-        <h3>Felső temető taxival</h3>
-        <p><strong>A 46 perces teljes kiskunfélegyházi megállóból:</strong> kb. 30 percet szánjatok a taxira a vasútállomás–Felső temető–Akvárium Büfé útvonalon, és 10–15 percet egy gyors sörözésre az Akvárium Büfében. A taxival egyeztessétek előre a visszajutást a vasútállomásra is.</p>
+        <h3>Felsőtemető taxival</h3>
+        <p><strong>Helyszín:</strong> <a href="https://maps.app.goo.gl/w54zXBSep62oSTFp7?g_st=ac" target="_blank" rel="noopener">Felsőtemető – Google Maps ↗</a></p>
+        <p><strong>Tájékozódási pont:</strong> a ravatalozó előtt, a jobb oldalon keressétek az urnás sírokat, kissé diagonális irányban.</p>
+        <p><strong>A 46 perces teljes kiskunfélegyházi megállóból:</strong> kb. 30 percet szánjatok a taxira a vasútállomás–Felsőtemető–Akvárium Büfé útvonalon, és 10–15 percet egy gyors sörözésre az Akvárium Büfében. A taxival egyeztessétek előre a visszajutást a vasútállomásra is.</p>
         <p><strong>Taxi rendelése:</strong> már Kistelekről induláskor, 14:05-kor telefonáljatok, és kérjetek felvételt a kiskunfélegyházi vasútállomáshoz.</p>
         <p><strong>Fontos:</strong> 14:26-kor érkeztek, a következő vonat 15:30-kor indul. A 30 perc taxi és a 10–15 perc sörözés együtt 40–45 perc, így csak kb. 1–6 perc tartalék marad. Ezt nagyon feszes programként kezeljétek: a taxi menetidejét előre egyeztessétek, és a 15:30-as vonat elérését tartsátok elsődlegesnek. Ha a taxi késik vagy a menetidő hosszabb, hagyjátok ki a temetői kitérőt.</p>
         <div class="taxi-list" style="margin-top:12px">
@@ -221,5 +256,68 @@
       A sétaidők becslések. A vendéglátóhelyek és pénztárak nyitvatartása változhat; indulás előtt érdemes ellenőrizni.
     </footer>
   </main>
+
+  <script>
+    (() => {
+      const date = '2026-12-29';
+      const stops = [
+        { name: 'Szeged', depart: '11:37', train: 'IC 715' },
+        { name: 'Szatymaz', arrive: '11:51', depart: '12:52', train: 'IC 725' },
+        { name: 'Kistelek', arrive: '13:04', depart: '14:05', train: 'IC 735' },
+        { name: 'Kiskunfélegyháza', arrive: '14:26', depart: '15:30', train: 'IC 703' },
+        { name: 'Kecskemét', arrive: '15:46', depart: '16:48', train: 'IC 713' },
+        { name: 'Nagykőrös', arrive: '16:59', depart: '18:00', train: 'IC 723' },
+        { name: 'Cegléd', arrive: '18:12' }
+      ];
+      const at = time => new Date(`${date}T${time}:00`);
+      const clock = document.getElementById('live-clock');
+      const status = document.getElementById('live-status');
+      const passed = document.getElementById('live-passed');
+      const next = document.getElementById('live-next');
+      const fmt = d => d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' });
+      function update() {
+        const now = new Date();
+        clock.textContent = `A készülék helyi ideje: ${now.toLocaleString('hu-HU')}`;
+        const day = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+        if (day !== date) {
+          status.textContent = day < date ? 'A túra még nem kezdődött el.' : 'A tervezett túra már véget ért.';
+          passed.textContent = day < date ? 'Még egyik állomást sem' : 'Szeged · Szatymaz · Kistelek · Kiskunfélegyháza · Kecskemét · Nagykőrös · Cegléd';
+          next.textContent = day < date ? `Szeged · indulás ${stops[0].depart}` : 'Nincs következő állomás';
+          return;
+        }
+        const start = at(stops[0].depart);
+        const end = at(stops[stops.length-1].arrive);
+        const completed = stops.filter((s,i) => i === 0 ? now >= at(s.depart) : s.depart ? now >= at(s.depart) : now >= at(s.arrive));
+        passed.textContent = completed.length ? completed.map(s=>s.name).join(' · ') : 'Még egyik állomást sem';
+        if (now < start) {
+          status.textContent = 'Indulás előtt';
+          next.textContent = `Szeged · indulás ${stops[0].depart}`;
+          return;
+        }
+        if (now >= end) {
+          status.textContent = 'Megérkeztetek Ceglédre – a túra véget ért.';
+          next.textContent = 'Nincs következő állomás';
+          return;
+        }
+        for (let i=1; i<stops.length; i++) {
+          const s=stops[i];
+          const arrival=at(s.arrive);
+          const departure=s.depart ? at(s.depart) : null;
+          if (now >= arrival && (!departure || now < departure)) {
+            status.textContent = `Most ${s.name} állomáson vagytok${departure ? ` · indulás ${s.depart}` : ''}.`;
+            next.textContent = i+1 < stops.length ? `${stops[i+1].name} · érkezés ${stops[i+1].arrive}` : 'Cegléd – végállomás';
+            return;
+          }
+          if (now < arrival) {
+            status.textContent = `Úton ${stops[i-1].name} és ${s.name} között.`;
+            next.textContent = `${s.name} · várható érkezés ${s.arrive}`;
+            return;
+          }
+        }
+      }
+      update();
+      setInterval(update, 15000);
+    })();
+  </script>
 </body>
 </html>
