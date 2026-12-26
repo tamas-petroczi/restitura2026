@@ -1104,8 +1104,100 @@
   }
   .test-mini { display: flex; gap: 5px; align-items: center; }
 
+  /* Next-day Farewell / Lock Screen */
+  .farewell-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 42;
+    overflow-y: auto;
+    padding: calc(32px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+    background: var(--hero-done-bg);
+    color: #fff8ee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .farewell-inner {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .farewell-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .farewell-title {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .farewell-msg {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: rgba(255, 248, 238, 0.9);
+    max-width: 34ch;
+  }
+  .farewell-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 6px;
+  }
+  .farewell-stat {
+    padding: 12px 10px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .farewell-stat strong {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--amber-bright);
+    line-height: 1.15;
+  }
+  .farewell-stat span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.76rem;
+    color: rgba(235, 250, 242, 0.88);
+  }
+  .farewell-stat.wide {
+    grid-column: 1 / -1;
+  }
+  .farewell-delays {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.8rem;
+    color: rgba(255, 244, 228, 0.86);
+  }
+  .farewell-lock {
+    margin-top: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: rgba(255, 248, 238, 0.9);
+  }
+
   @media print {
-    .bottom-nav, .hero-actions, .update-banner, .delay-card, .beer-card, .test-bar, .test-fab { display: none !important; }
+    .bottom-nav, .hero-actions, .update-banner, .delay-card, .beer-card, .test-bar, .test-fab, .farewell-screen { display: none !important; }
     body { padding-bottom: 0; background: #fff; }
     .pane { display: flex !important; }
     .app { max-width: none; border: 0; box-shadow: none; }
@@ -1118,14 +1210,14 @@
 <div class="app">
   <!-- Update banner (shown only when a new SW version installs) -->
   <div id="update-banner" class="update-banner hidden" role="status">
-    <span>Új verzió elérhető (<span id="update-ver">v12</span>).</span>
+    <span>Új verzió elérhető (<span id="update-ver">v13</span>).</span>
     <button id="update-reload" type="button">Frissítés</button>
   </div>
 
   <!-- HERO HEADER (Full on Élő tab, compact on other tabs) -->
   <header id="hero" class="hero">
     <div class="hero-top">
-      <span id="hero-date">2026. dec. 29. · RESTI TÚRA · v12</span>
+      <span id="hero-date">2026. dec. 29. · RESTI TÚRA · v13</span>
       <div class="hero-meta-right">
         <span id="header-beer-pill" class="pill-dark tabnum hidden">🍺 <span id="header-beer-count">0/9</span></span>
         <span class="pill-dark tabnum"><span id="conn-dot" class="live-dot ok"></span><span id="live-clock">--:--</span></span>
@@ -1191,7 +1283,7 @@
       <div class="done-stats">
         <div class="done-stat"><strong class="tabnum">7 / 7</strong><span>állomás</span></div>
         <div class="done-stat"><strong class="tabnum">118 km</strong><span>vonattal</span></div>
-        <div class="done-stat"><strong class="tabnum" id="done-concert-stat">—</strong><span>koncertig</span></div>
+        <div class="done-stat"><strong class="tabnum" id="done-concert-stat">—</strong><span id="done-concert-label">koncertig</span></div>
       </div>
       <div class="hero-actions two">
         <button class="hero-btn primary" type="button" data-go-tab="cegled">Cegléd program →</button>
@@ -1365,6 +1457,25 @@
     <p class="status-line">A sétaidők becslések. A vendéglátóhelyek és pénztárak nyitvatartása változhat; indulás előtt érdemes ellenőrizni.</p>
   </main>
 
+  <!-- Next-day Farewell / Lock Screen (shown automatically from 2026-12-30 00:00) -->
+  <section id="farewell-screen" class="farewell-screen hidden" aria-label="Túra lezárva — összefoglaló">
+    <div class="farewell-inner">
+      <img src="icon-192.png" alt="Resti túra" class="farewell-icon" />
+      <span class="done-badge" id="fw-badge">🏆 Arany resti-mester!</span>
+      <h1 class="farewell-title">Jó kis móka volt!</h1>
+      <p class="farewell-msg">Köszönjük, hogy jöttél az idei Szeged–Cegléd resti túrára — találkozunk újra <strong>2027 decemberben</strong>! 🍺</p>
+      <div class="farewell-stats">
+        <div class="farewell-stat wide"><strong class="tabnum" id="fw-total-beer">0</strong><span>összes sör elfogyasztva</span></div>
+        <div class="farewell-stat"><strong class="tabnum" id="fw-base-beer">0 / 9</strong><span>kötelező sörök</span></div>
+        <div class="farewell-stat"><strong class="tabnum" id="fw-extra-tuske">0</strong><span>extra tüske 🥃</span></div>
+        <div class="farewell-stat"><strong class="tabnum">7 / 7</strong><span>megálló</span></div>
+        <div class="farewell-stat"><strong class="tabnum">118 km</strong><span>vonattal</span></div>
+      </div>
+      <div id="fw-delays" class="farewell-delays hidden"></div>
+      <div class="farewell-lock">🔒 A túra lezárult · 2026. dec. 29.</div>
+    </div>
+  </section>
+
   <!-- Hidden ?test=1 Debug Bar (invisible unless URL contains ?test=1) -->
   <button type="button" id="test-fab" class="test-fab hidden">Teszt sáv</button>
   <aside id="test-bar" class="test-bar hidden" aria-label="Teszt időutazás sáv">
@@ -1385,6 +1496,7 @@
       <button type="button" class="test-chip" data-sim="14:40">14:40 · KKF taxi</button>
       <button type="button" class="test-chip" data-sim="17:20">17:20 · Nagykőrös</button>
       <button type="button" class="test-chip" data-sim="18:20">18:20 · Kész</button>
+      <button type="button" class="test-chip" data-sim="nextday">Dec. 30 · Zárás</button>
     </div>
     <div class="test-timeline">
       <span class="tabnum">10:30</span>
@@ -1427,9 +1539,10 @@
 
 <script>
 (() => {
-  const APP_VERSION = 'v12';
+  const APP_VERSION = 'v13';
   const TOUR_DATE = '2026-12-29';
   const TZ_OFFSET = '+01:00'; // Hungary winter time (CET)
+  const NEXT_DAY_MS = new Date(`2026-12-30T00:00:00${TZ_OFFSET}`).getTime();
   const STORAGE_BEERS = 'resti-beers-v1';
   const STORAGE_EXTRAS = 'resti-extras-v1';
   const STORAGE_DELAY = 'resti-delays-v2';
@@ -1668,13 +1781,29 @@
     const concertMs = toMs('20:00', 0);
     const concertOpenMs = toMs('18:30', 0);
 
-    let concertText = now < concertMs
-      ? (now >= concertOpenMs ? `Kapunyitás óta · ${fmtDurCompact(concertMs - now)}` : fmtDurCompact(concertMs - now))
-      : 'A koncert elkezdődött / véget ért';
+    let concertText = '';
+    let concertLabel = 'koncertig';
+    let concertCardText = '';
+    if (now < concertOpenMs) {
+      concertText = fmtDurCompact(concertMs - now);
+      concertLabel = 'koncertig';
+      concertCardText = `Kezdésig: ${concertText}`;
+    } else if (now < concertMs) {
+      concertText = 'Már megy a buli!';
+      concertLabel = `koncert · ${fmtDurCompact(concertMs - now)}`;
+      concertCardText = `Már megy a buli! · Kezdésig: ${fmtDurCompact(concertMs - now)}`;
+    } else {
+      concertText = 'KÁRPÁTIA!';
+      concertLabel = '🎸 élő';
+      concertCardText = '🎸 KÁRPÁTIA! · Már szól a koncert!';
+    }
+
+    const isLocked = now >= NEXT_DAY_MS;
 
     if (now < firstDep) {
       return {
         phase: 'before',
+        isLocked,
         stopIdx: 0,
         activeLegIdx: 0,
         activeTrain: LEGS[0].train,
@@ -1684,6 +1813,8 @@
         countdownMs: firstDep - now,
         concertMs,
         concertText,
+        concertLabel,
+        concertCardText,
         now
       };
     }
@@ -1691,6 +1822,7 @@
     if (now >= lastArr) {
       return {
         phase: 'done',
+        isLocked,
         stopIdx: STOPS.length - 1,
         activeLegIdx: null,
         activeTrain: null,
@@ -1700,6 +1832,8 @@
         countdownMs: 0,
         concertMs,
         concertText,
+        concertLabel,
+        concertCardText,
         now
       };
     }
@@ -1723,6 +1857,9 @@
           countdownMs: arrMs - now,
           concertMs,
           concertText,
+          concertLabel,
+          concertCardText,
+          isLocked,
           now
         };
       }
@@ -1770,6 +1907,9 @@
             countdownMs: subCountdownMs,
             concertMs,
             concertText,
+            concertLabel,
+            concertCardText,
+            isLocked,
             now
           };
         }
@@ -1791,6 +1931,9 @@
       countdownMs: Math.max(0, arrMs - now),
       concertMs,
       concertText,
+      concertLabel,
+      concertCardText,
+      isLocked,
       now
     };
   }
@@ -2087,12 +2230,34 @@
     };
     if (!isLiveTab) byId('hero-compact-title').textContent = titles[activeTab] || '';
 
+    // Next-day lock / farewell screen
+    const fw = byId('farewell-screen');
+    fw.classList.toggle('hidden', !st.isLocked);
+    if (st.isLocked) {
+      const base = checkedBeers.size;
+      const totalBeer = base + extras.beer;
+      byId('fw-badge').textContent = getDoneBadgeText(st.now);
+      byId('fw-total-beer').textContent = `${totalBeer} db${extras.beer > 0 ? ` (+${extras.beer} extra)` : ''}`;
+      byId('fw-base-beer').textContent = `${base} / 9`;
+      byId('fw-extra-tuske').textContent = String(extras.tuske);
+      const delayEntries = LEGS.map(l => ({ train: l.train, min: legDelay(l.train) })).filter(x => x.min !== 0);
+      const fwDelays = byId('fw-delays');
+      if (delayEntries.length) {
+        fwDelays.textContent = `Rögzített késések: ${delayEntries.map(x => `${x.train} ${delayLabel(x.min)}`).join(' · ')}`;
+        fwDelays.classList.remove('hidden');
+      } else {
+        fwDelays.classList.add('hidden');
+      }
+      return;
+    }
+
     // Live clock
     const nowDate = new Date(st.now);
     byId('live-clock').textContent = nowDate.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' });
     byId('concert-pill-val').textContent = st.concertText;
-    byId('cegled-concert-cd').textContent = `Kezdésig: ${st.concertText}`;
+    byId('cegled-concert-cd').textContent = st.concertCardText;
     byId('done-concert-stat').textContent = st.concertText;
+    byId('done-concert-label').textContent = st.concertLabel;
     if (st.phase === 'done') {
       byId('done-badge').textContent = getDoneBadgeText(st.now);
     }
@@ -2241,7 +2406,7 @@
       const d = new Date(now);
       const label = activeSimPreset === 'real'
         ? `Teszt · Valós idő (${d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit', second: '2-digit' })})`
-        : `Teszt · 2026-12-29 ${d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+        : `Teszt · ${d.toLocaleDateString('en-CA')} ${d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
       byId('test-status').textContent = label;
     }
   }
@@ -2317,9 +2482,17 @@
     };
     const minToHHMM = mins => `${pad2(Math.floor(mins / 60))}:${pad2(mins % 60)}`;
 
+    const dayStartMs = toMs('00:00', 0);
+
     function applySimTime(val, syncSlider = true) {
-      activeSimPreset = val;
-      const targetNow = val === 'real' ? Date.now() : toMs(val, 0);
+      activeSimPreset = String(val);
+      const targetNow = val === 'real'
+        ? Date.now()
+        : val === 'nextday'
+          ? new Date(`2026-12-30T00:30:00${TZ_OFFSET}`).getTime()
+          : typeof val === 'number'
+            ? dayStartMs + val * 60000
+            : toMs(val, 0);
       testOffsetMs = val === 'real' ? 0 : targetNow - Date.now();
       // Keep past trains' delays as history, reset current & upcoming when jumping forward to a new leg
       const scheduledLegIdx = (() => {
@@ -2338,10 +2511,17 @@
         clearDelaysFromLeg(scheduledLegIdx);
       }
       document.querySelectorAll('#test-presets .test-chip').forEach(b => {
-        b.classList.toggle('active', b.dataset.sim === val);
+        b.classList.toggle('active', b.dataset.sim === String(val));
       });
       if (syncSlider) {
-        testSlider.value = val === 'real' ? 645 : Math.max(630, Math.min(1260, hhmmToMin(val)));
+        const mins = val === 'real'
+          ? 645
+          : val === 'nextday'
+            ? 1260
+            : typeof val === 'number'
+              ? val
+              : hhmmToMin(val);
+        testSlider.value = Math.max(630, Math.min(1260, mins));
       }
       expandedStop = null;
       lastRouteSignature = '';
@@ -2369,7 +2549,7 @@
     });
 
     testSlider.addEventListener('input', () => {
-      applySimTime(minToHHMM(Number(testSlider.value)), false);
+      applySimTime(Number(testSlider.value), false);
     });
 
     const testBeerSlider = byId('test-beer-slider');
