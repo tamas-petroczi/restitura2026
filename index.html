@@ -1,427 +1,2310 @@
 <!DOCTYPE html>
-
 <html lang="hu">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Resti túra Szegedtől Ceglédig, 2026. december 29-én." name="description"/>
-<meta content="#173b5e" name="theme-color"/>
-<link href="manifest.webmanifest" rel="manifest"/>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Resti túra Szegedtől Ceglédig, 2026. december 29-én." />
+<meta name="theme-color" content="#3b2314" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
 <title>Resti túra · Szeged–Cegléd</title>
 <style>
-    :root {
-      color-scheme: light;
-      --ink: #1d2939; --muted: #667085; --line: #e4e7ec;
-      --paper: #ffffff; --wash: #f5f7fa; --accent: #245b8f;
-      --accent-soft: #eaf2f9; --green: #18794e;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--wash); color: var(--ink);
-      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 56px; }
-    header {
-      padding: 28px; border-radius: 18px; color: white;
-      background: linear-gradient(125deg, #173b5e, #2d668e);
-      box-shadow: 0 12px 30px rgba(20, 45, 70, .12);
-    }
-    h1 { margin: 0 0 6px; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; }
-    .date { margin: 0; opacity: .88; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .chip { padding: 6px 11px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; font-size: .88rem; }
-    section { margin-top: 24px; }
-    h2 { margin: 0 0 12px; font-size: 1.25rem; }
-    .table-card, .card {
-      background: var(--paper); border: 1px solid var(--line); border-radius: 15px;
-      box-shadow: 0 3px 12px rgba(16,24,40,.035);
-    }
-    .table-card { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 980px; }
-    th, td { padding: 13px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-    th { background: #edf2f7; color: #344054; font-size: .78rem; text-transform: uppercase; letter-spacing: .035em; }
-    tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:nth-child(even) { background: #fbfcfe; }
-    td small { display: block; color: var(--muted); font-size: .78rem; margin-top: 3px; }
-    .place-link { color: var(--accent); font-weight: 650; text-decoration: none; }
-    .place-link:hover { text-decoration: underline; }
-    .note { color: var(--muted); font-size: .9rem; margin: 10px 2px 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-    .card { padding: 18px; }
-    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
-    .card p { margin: 6px 0; }
-    .card a { color: var(--accent); }
-    .tag { display: inline-block; margin-bottom: 8px; padding: 4px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 650; }
-    .taxi-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
-    .taxi { padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: white; }
-    .taxi a { color: var(--accent); text-decoration: none; font-weight: 650; }
-    .callout { padding: 15px 17px; border-left: 4px solid #c58b32; border-radius: 8px; background: #fff8eb; }
-    .live-card { border: 1px solid #c7d8e8; background: linear-gradient(135deg, #fff, #f1f7fc); }
-    .live-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
-    .live-head h2 { margin:0; }
-    .live-indicator { color:var(--muted); font-size:.78rem; display:inline-flex; align-items:center; gap:7px; }
-    .live-dot { width:8px; height:8px; border-radius:50%; background:#23945f; display:inline-block; }
-    .live-clock { font-size:1.05rem; font-weight:700; margin:12px 0 4px !important; }
-    .live-status { font-size:1.15rem; font-weight:750; margin:0 0 14px !important; }
-    .live-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; }
-    .live-grid > div { background:white; border:1px solid var(--line); border-radius:10px; padding:12px; }
-    .live-label { display:block; color:var(--muted); font-size:.78rem; margin-bottom:5px; }
-    .live-grid strong { display:block; }
+  :root {
+    color-scheme: light;
+    --bg: #faf5ee;
+    --surface: #ffffff;
+    --soft: #f3ece1;
+    --line: #e6dccd;
+    --line-soft: #efe5d5;
+    --ink: #2b1d14;
+    --muted: #7a6453;
+    --brown: #3b2314;
+    --brown-mid: #5c3318;
+    --amber: #c46d1b;
+    --amber-dark: #8a4b16;
+    --amber-bright: #f5b942;
+    --amber-soft: #f7ead9;
+    --green: #1f6e4a;
+    --green-soft: #e6f4ec;
+    --red: #b42318;
+    --red-soft: #fdecea;
+    --warn-bg: #fff5e1;
+    --warn-border: #e5b96b;
+    --warn-ink: #6e3d13;
+    --shadow: 0 3px 12px rgba(43, 29, 20, 0.06);
+    --nav-h: 66px;
+  }
 
-    .countdown-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:12px; }
-    .countdown { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; }
-    .countdown strong { display:block; font-size:1.2rem; }
-    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-    .action-btn { display:inline-block; border:1px solid #b8cce0; border-radius:9px; padding:8px 11px; background:#fff; color:var(--accent); font:inherit; font-weight:650; text-decoration:none; cursor:pointer; }
-    .action-btn.primary { background:#245b8f; color:#fff; border-color:#245b8f; }
-    .delay-panel { margin-top:12px; padding:12px; background:#fff; border:1px solid var(--line); border-radius:10px; }
-    .delay-panel label { font-size:.9rem; font-weight:650; display:block; margin-bottom:6px; }
-    .delay-panel input { width:95px; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; }
-    .delay-status { margin:8px 0 0; font-size:.9rem; color:var(--muted); }
-    .route-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
-    .route-links a { font-size:.78rem; }
-    .offline-pill { font-size:.78rem; color:var(--muted); }
-    @media print { .actions,.delay-panel { display:none !important; } }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    footer { margin-top: 28px; color: var(--muted); font-size: .82rem; }
-    @media (max-width: 650px) {
-      .wrap { padding: 14px 10px 36px; }
-      header { padding: 22px 18px; }
-      th, td { padding: 11px 9px; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    min-height: 100dvh;
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);
+  }
+
+  .app {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    min-height: 100dvh;
+  }
+
+  .tabnum { font-variant-numeric: tabular-nums; }
+  .hidden { display: none !important; }
+
+  /* Update Banner */
+  .update-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--green);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .update-banner button {
+    border: 0;
+    border-radius: 8px;
+    padding: 6px 12px;
+    background: #fff;
+    color: var(--green);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Hero Header (Warm Design B) */
+  .hero {
+    padding: calc(16px + env(safe-area-inset-top)) 16px 18px;
+    color: #fff8ee;
+    background: linear-gradient(155deg, #3b2314 0%, #5c3318 65%, #8a4b16 100%);
+    box-shadow: 0 8px 24px rgba(59, 35, 20, 0.22);
+    border-radius: 0 0 22px 22px;
+  }
+  .hero.hero-pre {
+    background: linear-gradient(155deg, #2a1b12 0%, #4d2c17 60%, #7d4416 100%);
+  }
+  .hero.hero-done {
+    background: linear-gradient(155deg, #1b4332 0%, #245a41 60%, #8a4b16 100%);
+  }
+  .hero.hero-compact {
+    padding-bottom: 14px;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: rgba(255, 240, 219, 0.88);
+    margin-bottom: 12px;
+  }
+  .hero-compact .hero-top { margin-bottom: 0; }
+  .hero-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .pill-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #fff8ee;
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5eead4;
+    display: inline-block;
+  }
+  .live-dot.ok { background: #6ee7b7; }
+  .live-dot.off { background: #fcd34d; }
+
+  .hero-main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fbd38d;
+  }
+  .hero-title {
+    margin: 2px 0 0;
+    font-size: 1.42rem;
+    line-height: 1.15;
+    font-weight: 850;
+  }
+  .hero-compact .hero-title {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+  .hero-sub {
+    margin: 3px 0 0;
+    font-size: 0.84rem;
+    color: rgba(255, 244, 228, 0.88);
+  }
+  .hero-stat {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .hero-stat-label {
+    font-size: 0.72rem;
+    color: rgba(255, 240, 219, 0.84);
+  }
+  .hero-stat-val {
+    font-size: 1.65rem;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--amber-bright);
+    margin-top: 2px;
+  }
+
+  /* Countdown Tiles (Pre-trip) */
+  .cd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+    text-align: center;
+  }
+  .cd-tile {
+    padding: 9px 4px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .cd-num {
+    font-size: 1.38rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--amber-bright);
+  }
+  .cd-lbl {
+    font-size: 0.72rem;
+    color: rgba(255, 244, 228, 0.84);
+    margin-top: 2px;
+  }
+
+  /* Completion Stats */
+  .done-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--amber-bright);
+    color: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 850;
+    margin-bottom: 6px;
+  }
+  .done-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+    text-align: center;
+  }
+  .done-stat {
+    padding: 8px 6px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .done-stat strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--amber-bright);
+  }
+  .done-stat span {
+    font-size: 0.72rem;
+    color: rgba(235, 250, 242, 0.88);
+  }
+
+  /* Hero Action Buttons */
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .hero-actions.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff8ee;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+  }
+  .hero-btn.primary {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  }
+  .hero-btn:active { transform: scale(0.98); }
+
+  /* Content Container */
+  .pane {
+    padding: 14px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card h2, .card h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .card p {
+    margin: 6px 0;
+    font-size: 0.9rem;
+    line-height: 1.48;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.8rem; }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    color: var(--brown-mid);
+    font-size: 0.74rem;
+    font-weight: 750;
+    margin-bottom: 6px;
+  }
+  .tag.amber {
+    background: var(--amber-soft);
+    border-color: #e4c49c;
+    color: var(--amber-dark);
+  }
+
+  /* B1 Chronological 9-button Beer Counter */
+  .beer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .beer-title { font-size: 0.86rem; font-weight: 800; }
+  .beer-count {
+    font-size: 0.94rem;
+    font-weight: 900;
+    color: var(--amber);
+  }
+  .beer-grid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .beer-btn {
+    min-height: 44px;
+    padding: 4px 1px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.66rem;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .beer-btn .beer-sub {
+    font-size: 0.56rem;
+    font-weight: 700;
+    opacity: 0.72;
+    line-height: 1;
+  }
+  .beer-btn.train {
+    background: var(--amber-soft);
+    border-color: #e2c49e;
+    color: var(--amber-dark);
+  }
+  .beer-btn.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(196, 109, 27, 0.35);
+  }
+  .beer-btn.active .beer-sub { opacity: 0.95; }
+  .beer-btn:active { transform: scale(0.94); }
+  .beer-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: var(--soft);
+    border-color: var(--line-soft);
+    color: var(--muted);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .beer-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .extra-counters {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .extra-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 8px;
+    border-radius: 13px;
+    background: var(--bg);
+    border: 1px solid var(--line-soft);
+  }
+  .extra-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .extra-controls {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    gap: 4px;
+  }
+  .extra-controls .step-btn {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .extra-out {
+    text-align: center;
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .extra-out.has-val { color: var(--amber-dark); }
+  .text-btn {
+    border: 0;
+    background: transparent;
+    color: var(--amber-dark);
+    font: inherit;
+    font-weight: 700;
+    padding: 4px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .text-btn:hover { background: var(--soft); }
+
+  /* Delay Stepper Card (Next train only) */
+  .delay-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .delay-info { min-width: 0; }
+  .delay-title { font-size: 0.88rem; font-weight: 800; }
+  .delay-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .delay-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .step-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.15rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-btn:active { transform: scale(0.95); }
+  .delay-out {
+    min-width: 54px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .delay-out.shifted { color: var(--amber-dark); }
+  .delay-reset-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.78rem;
+    color: var(--amber-dark);
+  }
+
+  /* Alert / Callout */
+  .warn-card {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: 16px;
+    padding: 13px 14px;
+    color: var(--warn-ink);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+  .warn-card strong { color: #4a2709; }
+
+  .soft-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+    border-radius: 15px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    font-size: 0.86rem;
+    cursor: pointer;
+    color: var(--ink);
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+  }
+  .soft-pill strong { color: var(--amber-dark); font-weight: 900; }
+
+  /* Secondary Action Grid */
+  .btn-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--brown-mid);
+    font-size: 0.84rem;
+    font-weight: 750;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(43, 29, 20, 0.04);
+  }
+  .btn-link.primary {
+    background: var(--brown);
+    border-color: var(--brown);
+    color: #fff8ee;
+  }
+  .btn-link.amber {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #fff;
+  }
+  .btn-link.soft {
+    background: var(--soft);
+    box-shadow: none;
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+  .inline-link {
+    color: var(--amber-dark);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .inline-link:hover { text-decoration: underline; }
+
+  /* B2 Vertical Rail Timeline (Útvonal tab) */
+  .route-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+    font-size: 0.78rem;
+  }
+  .route-meta-label {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .route-meta-delay {
+    font-weight: 800;
+    color: var(--amber-dark);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 18px;
+    bottom: 18px;
+    width: 2.5px;
+    background: #d9cbb8;
+    border-radius: 999px;
+  }
+  .tl-item {
+    position: relative;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -19.5px;
+    top: 19px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #bba892;
+    border: 2px solid var(--bg);
+    z-index: 2;
+  }
+  .tl-dot.passed { background: var(--brown-mid); }
+  .tl-dot.beer-done { background: var(--green); }
+  .tl-dot.current {
+    background: var(--amber);
+    box-shadow: 0 0 0 4px rgba(196, 109, 27, 0.25);
+  }
+
+  .stop-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .stop-card.current {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 2px rgba(196, 109, 27, 0.16), var(--shadow);
+  }
+  .stop-toggle {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 12px 13px;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    display: block;
+  }
+  .stop-row-1 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .stop-name {
+    font-size: 0.98rem;
+    font-weight: 850;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stop-mono {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--soft);
+    color: var(--brown-mid);
+    font-size: 0.68rem;
+    font-weight: 850;
+    letter-spacing: 0.02em;
+  }
+  .stop-mono.done {
+    background: var(--amber);
+    color: #fff;
+  }
+  .stop-times {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--amber-dark);
+    white-space: nowrap;
+  }
+  .stop-times s {
+    color: var(--muted);
+    font-weight: 500;
+    margin-right: 3px;
+  }
+  .delay-tag {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-ink);
+    font-size: 0.68rem;
+    font-weight: 800;
+  }
+  .stop-row-2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .stop-pub-trunc {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .stop-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    font-weight: 750;
+  }
+  .pub-time-pill {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+  .pub-time-pill.warn {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+  }
+  .pub-time-pill.danger {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  .pub-time-pill.neutral {
+    background: var(--soft);
+    color: var(--muted);
+  }
+  .train-chip {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--soft);
+    color: var(--brown-mid);
+    font-size: 0.7rem;
+    font-weight: 750;
+  }
+
+  .stop-details {
+    padding: 0 13px 13px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .stop-details-grid {
+    padding-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .ticket-open { color: var(--green); font-weight: 750; }
+  .ticket-closed { color: var(--red); font-weight: 750; }
+  .stop-note {
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 0.79rem;
+    line-height: 1.4;
+  }
+  .stop-note.warn {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-ink);
+  }
+  .stop-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  /* Taxi List */
+  .taxi-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .taxi-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+  }
+  .taxi-name { font-size: 0.88rem; font-weight: 800; }
+  .taxi-tel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--amber-dark);
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Cegléd Concert Card */
+  .concert-card {
+    background: linear-gradient(155deg, #3b2314 0%, #5c3318 65%, #8a4b16 100%);
+    color: #fff8ee;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 8px 20px rgba(59, 35, 20, 0.2);
+  }
+  .concert-card .tag-concert {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--amber-bright);
+    color: var(--ink);
+    font-size: 0.74rem;
+    font-weight: 850;
+    margin-bottom: 8px;
+  }
+  .concert-card h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .concert-card p { margin: 4px 0; font-size: 0.88rem; color: rgba(255, 244, 228, 0.9); }
+  .concert-cd {
+    margin: 10px 0 12px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--amber-bright);
+  }
+  .concert-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* Status footer */
+  .status-line {
+    font-size: 0.76rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 4px 8px 2px;
+    line-height: 1.4;
+  }
+
+  /* Bottom Navigation (Design A structure in B palette) */
+  .bottom-nav {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 100%;
+    max-width: 560px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    background: rgba(255, 252, 247, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    z-index: 40;
+  }
+  .nav-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 750;
+    min-height: 48px;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-btn .nav-ico { font-size: 1.05rem; line-height: 1; }
+  .nav-btn.active {
+    background: var(--brown);
+    color: #fff8ee;
+    box-shadow: 0 3px 10px rgba(59, 35, 20, 0.2);
+  }
+
+  @media (min-width: 600px) {
+    .app {
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      box-shadow: 0 0 40px rgba(43, 29, 20, 0.05);
     }
-    @media print {
-      body { background: white; } .wrap { max-width: none; padding: 0; }
-      header { box-shadow: none; } .table-card, .card { box-shadow: none; }
-      a { color: inherit; }
-    }
-  
-    /* Mobile-first layout */
-    .wrap { width:100%; max-width:760px; margin:0 auto; padding:12px 10px 32px; }
-    header { padding:20px 16px; border-radius:14px; }
-    .chips { gap:6px; }
-    .chip { font-size:.8rem; }
-    .live-grid,.countdown-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .table-card { overflow:visible; background:transparent; border:0; box-shadow:none; }
-    table { width:100%; min-width:0; border-collapse:separate; border-spacing:0 10px; }
-    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
-    tbody { display:grid; gap:10px; }
-    tbody tr { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; padding:10px 12px; background:#fff !important; border:1px solid var(--line); border-radius:13px; box-shadow:0 2px 8px rgba(16,24,40,.035); }
-    tbody td { display:block; min-width:0; padding:8px 0; border:0; font-size:.9rem; overflow-wrap:anywhere; }
-    tbody td:first-child { grid-column:1 / -1; padding-bottom:9px; margin-bottom:2px; border-bottom:1px solid var(--line); font-size:1.02rem; }
-    tbody td::before { content:attr(data-label); display:block; color:var(--muted); font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.025em; margin-bottom:3px; }
-    tbody td:first-child::before { display:none; }
-    .route-links a { display:inline-block; padding:5px 0; }
-    .delay-stepper { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; }
-    .delay-stepper output { min-width:76px; text-align:center; font-size:1.25rem; font-weight:800; font-variant-numeric:tabular-nums; }
-    .delay-stepper button { min-height:44px; }
-    .actions .action-btn { flex:1 1 100%; text-align:center; min-height:44px; }
-    .taxi-list { grid-template-columns:1fr; }
-    .card { padding:15px; }
-    @media (min-width:760px) {
-      .wrap { max-width:1180px; padding:28px 18px 56px; }
-      header { padding:28px; }
-      .table-card { overflow-x:auto; background:var(--paper); border:1px solid var(--line); }
-      table { min-width:980px; border-collapse:collapse; border-spacing:0; }
-      thead { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; }
-      tbody { display:table-row-group; }
-      tbody tr { display:table-row; padding:0; border:0; border-radius:0; box-shadow:none; }
-      tbody td { display:table-cell; padding:13px 12px; border-bottom:1px solid var(--line); font-size:inherit; }
-      tbody td::before { display:none; }
-      tbody td:first-child { grid-column:auto; padding:13px 12px; margin:0; border-bottom:1px solid var(--line); font-size:inherit; }
-    }
+    .beer-btn { font-size: 0.74rem; min-height: 46px; }
+    .beer-btn .beer-sub { font-size: 0.6rem; }
+  }
+
+  /* Hidden ?test=1 Debug Bar */
+  .test-fab {
+    position: fixed;
+    right: 12px;
+    bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);
+    z-index: 46;
+    border: 1px solid #d97706;
+    background: #fef3c7;
+    color: #78350f;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(43, 29, 20, 0.18);
+    cursor: pointer;
+  }
+  .test-bar {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+    width: 100%;
+    max-width: 560px;
+    z-index: 45;
+    background: #fffbeb;
+    border-top: 2px dashed #d97706;
+    padding: 9px 10px 10px;
+    box-shadow: 0 -6px 20px rgba(43, 29, 20, 0.14);
+    font-size: 0.74rem;
+    color: #78350f;
+  }
+  .test-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-weight: 800;
+  }
+  .test-head button {
+    border: 1px solid #f59e0b;
+    background: #fff;
+    color: #78350f;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .test-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 5px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .test-chips::-webkit-scrollbar { display: none; }
+  .test-chip {
+    flex-shrink: 0;
+    border: 1px solid #fcd34d;
+    background: #fff;
+    color: #78350f;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 750;
+    padding: 6px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .test-chip.active {
+    background: #92400e;
+    border-color: #92400e;
+    color: #fff;
+  }
+  .test-row-2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 5px;
+  }
+  .test-mini { display: flex; gap: 5px; align-items: center; }
+
+  @media print {
+    .bottom-nav, .hero-actions, .update-banner, .delay-card, .beer-card, .test-bar, .test-fab { display: none !important; }
+    body { padding-bottom: 0; background: #fff; }
+    .pane { display: flex !important; }
+    .app { max-width: none; border: 0; box-shadow: none; }
+    .hero { color: #000; background: #eee !important; box-shadow: none; }
+    .hero-stat-val, .hero-eyebrow, .hero-sub { color: #000; }
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
-<header>
-<h1>Resti túra · Szeged–Cegléd</h1>
-<p class="date">2026. december 29., kedd</p>
-<div class="chips">
-<span class="chip">7 megálló</span>
-<span class="chip">9 sör minimum 🍺</span>
-<span class="chip">118 km vonattal</span>
-<span class="chip">6 óra 35 perc · 11:37–18:12</span>
-<span class="chip">Kárpátia-koncert · 20:00</span>
+<div class="app">
+  <!-- Update banner (shown only when a new SW version installs) -->
+  <div id="update-banner" class="update-banner hidden" role="status">
+    <span>Új verzió elérhető (<span id="update-ver">v10</span>).</span>
+    <button id="update-reload" type="button">Frissítés</button>
+  </div>
+
+  <!-- HERO HEADER (Full on Élő tab, compact on other tabs) -->
+  <header id="hero" class="hero">
+    <div class="hero-top">
+      <span id="hero-date">2026. dec. 29. · SZG–CEG · v10</span>
+      <div class="hero-meta-right">
+        <span id="header-beer-pill" class="pill-dark tabnum hidden">🍺 <span id="header-beer-count">0/9</span></span>
+        <span class="pill-dark tabnum"><span id="conn-dot" class="live-dot ok"></span><span id="live-clock">--:--</span></span>
+      </div>
+    </div>
+
+    <!-- Compact title (for Útvonal / Taxi / Cegléd tabs) -->
+    <div id="hero-compact-body" class="hidden" style="margin-top:6px;">
+      <div id="hero-compact-title" class="hero-title">Útvonal és megállók</div>
+    </div>
+
+    <!-- Full Élő Hero: Pre-trip countdown -->
+    <div id="hero-pre-body" class="hidden">
+      <div class="hero-eyebrow">Indulásig hátralévő idő</div>
+      <h1 class="hero-title">Resti túra · Szeged–Cegléd</h1>
+      <p class="hero-sub" id="pre-sub">2026. dec. 29., kedd · 11:37 · IC 715</p>
+      <div class="cd-grid" aria-live="polite">
+        <div class="cd-tile"><div class="cd-num tabnum" id="cd-days">00</div><div class="cd-lbl">nap</div></div>
+        <div class="cd-tile"><div class="cd-num tabnum" id="cd-hrs">00</div><div class="cd-lbl">óra</div></div>
+        <div class="cd-tile"><div class="cd-num tabnum" id="cd-mins">00</div><div class="cd-lbl">perc</div></div>
+        <div class="cd-tile"><div class="cd-num tabnum" id="cd-secs">00</div><div class="cd-lbl">mp</div></div>
+      </div>
+      <div class="hero-actions">
+        <a class="hero-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Szeged+vas%C3%BAt%C3%A1llom%C3%A1s+resti" rel="noopener" target="_blank">Szeged resti ↗</a>
+        <a class="hero-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;travelmode=walking" rel="noopener" target="_blank">Útvonal ↗</a>
+        <a class="hero-btn primary" id="pre-mav-btn" href="https://mavplusz.hu/#/?searchString=IC%20715" rel="noopener" target="_blank">IC 715 késés ↗</a>
+      </div>
+    </div>
+
+    <!-- Full Élő Hero: Active Trip -->
+    <div id="hero-live-body" class="hidden">
+      <div class="hero-main">
+        <div style="min-width:0;">
+          <div class="hero-eyebrow" id="live-eyebrow">Most itt iszunk</div>
+          <h1 class="hero-title" id="live-title">—</h1>
+          <p class="hero-sub" id="live-sub">—</p>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label" id="live-stat-label">Következő</div>
+          <div class="hero-stat-val tabnum" id="live-stat-val">—</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="hero-btn" id="live-map-btn" href="#" rel="noopener" target="_blank">Térkép ↗</a>
+        <a class="hero-btn" id="live-walk-btn" href="#" rel="noopener" target="_blank">Gyalog ↗</a>
+        <a class="hero-btn primary" id="live-mav-btn" href="https://mavplusz.hu/#/?searchString=IC%20715" rel="noopener" target="_blank">Késés ↗</a>
+      </div>
+    </div>
+
+    <!-- Full Élő Hero: Trip Completed -->
+    <div id="hero-done-body" class="hidden">
+      <span class="done-badge" id="done-badge">✅ Út teljesítve!</span>
+      <div class="hero-main">
+        <div>
+          <h1 class="hero-title">Túra teljesítve!</h1>
+          <p class="hero-sub">Szeged → Cegléd · 2026. dec. 29.</p>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">Sörök</div>
+          <div class="hero-stat-val tabnum" id="done-beer-stat">0/9</div>
+        </div>
+      </div>
+      <div class="done-stats">
+        <div class="done-stat"><strong class="tabnum">7 / 7</strong><span>állomás</span></div>
+        <div class="done-stat"><strong class="tabnum">118 km</strong><span>vonattal</span></div>
+        <div class="done-stat"><strong class="tabnum" id="done-concert-stat">—</strong><span>koncertig</span></div>
+      </div>
+      <div class="hero-actions two">
+        <button class="hero-btn primary" type="button" data-go-tab="cegled">Cegléd program →</button>
+        <a class="hero-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Robi+Falatozo+Mozdony+utca+25+Cegled" rel="noopener" target="_blank">Robi Falatozó ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- TAB 1: ÉLŐ (from B1) -->
+  <main id="tab-live" class="pane" role="tabpanel">
+    <!-- B1 Chronological 9-button Town Monogram Beer Counter -->
+    <section class="card beer-card" aria-label="Sörméter">
+      <div class="beer-head">
+        <span class="beer-title">Sörméter</span>
+        <span class="beer-count tabnum" id="beer-count">0 / 9</span>
+      </div>
+      <div class="beer-grid" id="beer-grid"></div>
+      <div class="beer-foot">
+        <span>SZG…CEG = 7 megálló · V1/V2 = 2 vonatos sör</span>
+      </div>
+      <div class="extra-counters">
+        <div class="extra-row">
+          <span class="extra-label">Extra sör 🍺</span>
+          <div class="extra-controls">
+            <button type="button" class="step-btn" id="extra-beer-minus" aria-label="Extra sör csökkentése">−</button>
+            <output class="extra-out tabnum" id="extra-beer-out" aria-live="polite">0</output>
+            <button type="button" class="step-btn" id="extra-beer-plus" aria-label="Extra sör növelése">+</button>
+          </div>
+        </div>
+        <div class="extra-row">
+          <span class="extra-label">Extra tüske 🥃</span>
+          <div class="extra-controls">
+            <button type="button" class="step-btn" id="extra-tuske-minus" aria-label="Extra tüske csökkentése">−</button>
+            <output class="extra-out tabnum" id="extra-tuske-out" aria-live="polite">0</output>
+            <button type="button" class="step-btn" id="extra-tuske-plus" aria-label="Extra tüske növelése">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delay Stepper (Applies to the NEXT train only) -->
+    <section class="card delay-card" id="delay-card">
+      <div class="delay-row">
+        <div class="delay-info">
+          <div class="delay-title" id="delay-title">Késés · csak IC 715</div>
+          <div class="delay-sub" id="delay-sub">Csak a következő vonatra vonatkozik.</div>
+        </div>
+        <div class="delay-controls">
+          <button type="button" class="step-btn" id="delay-minus" aria-label="Késés csökkentése 5 perccel">−</button>
+          <output class="delay-out tabnum" id="delay-out" aria-live="polite">0 p</output>
+          <button type="button" class="step-btn" id="delay-plus" aria-label="Késés növelése 5 perccel">+</button>
+        </div>
+      </div>
+      <div class="delay-reset-row hidden" id="delay-reset-row">
+        <span id="delay-impact-text"></span>
+        <button type="button" class="text-btn" id="delay-reset">0-ra állít</button>
+      </div>
+    </section>
+
+    <!-- Contextual Callout (First step before trip / KKF taxi warning / Post-trip concert recap) -->
+    <section id="live-context-card"></section>
+
+    <!-- Concert countdown pill -->
+    <button type="button" class="soft-pill" data-go-tab="cegled">
+      <span><strong>Kárpátia-koncert</strong> · 20:00 (Cegléd)</span>
+      <strong class="tabnum" id="concert-pill-val">—</strong>
+    </button>
+
+    <!-- Quick MÁV Links -->
+    <div class="btn-grid-2">
+      <a class="btn-link" href="https://emma.mav.hu/" rel="noopener" target="_blank">MÁV EMMA térkép ↗</a>
+      <a class="btn-link" href="https://vonatinfo.mav.hu/" rel="noopener" target="_blank">MÁV Vonatinfó ↗</a>
+    </div>
+  </main>
+
+  <!-- TAB 2: ÚTVONAL (from B2 vertical rail timeline) -->
+  <main id="tab-route" class="pane hidden" role="tabpanel">
+    <div class="route-meta">
+      <span class="route-meta-label">Vasútvonal · 7 megálló · 118 km</span>
+      <span class="route-meta-delay tabnum" id="route-delay-summary">Menetrend szerint</span>
+    </div>
+    <div class="timeline" id="route-timeline"></div>
+    <p class="status-line">A kocsma- és büfenevek Google Maps-keresésre mutatnak. Kisteleken a Presszó linkje az Ifjúsági Ház környékén keres.</p>
+  </main>
+
+  <!-- TAB 3: TAXI / JEGY (Preserves all Felsőtemető & Ticket rules verbatim) -->
+  <main id="tab-info" class="pane hidden" role="tabpanel">
+    <article class="card">
+      <span class="tag">Menetjegy</span>
+      <h2>Jegyvásárlás és útmegszakítás</h2>
+      <p><strong>Szegeden, indulás előtt</strong> vegyétek meg a Szeged–Cegléd menetjegyet, és már a pénztárnál jelezzétek, hogy az utazást minden közbenső érkezési állomáson meg akarjátok szakítani. Kérjétek, hogy ezt a jegyen / szükséges bejelentésen rögzítsék.</p>
+      <p><strong>Ha egy megállóhelyen nincs nyitva pénztár:</strong> még a leszállás előtt szóljatok a vonat jegyvizsgálójának, és kérjétek az útmegszakítás igazolását. Ne csak utólag próbáljátok intézni: az igazolás elmulasztása a továbbutazást érvénytelenné teheti.</p>
+      <p class="muted small">Fontos: a MÁV szabályai szerint a jegyvásárláskor előre bejelentett útmegszakítást rögzíteni kell. Az általános szabály szerint a jegyet leszállás előtt a jegyvizsgálóval, vagy leszállás után egy órán belül az állomás ügyeletes alkalmazottjával kell igazoltatni, ha az útmegszakítás nem volt előre bejelentve. Az elektronikus jegyeknél külön korlátozás lehet, ezért ehhez a túrához a pénztárnál kérjetek kifejezetten megfelelő, útmegszakításra alkalmas jegyet. <a class="inline-link" href="https://www.mavcsoport.hu/mav-szemelyszallitas/belfoldi-utazas/vasuti-utazasi-feltetelek-kivonata" rel="noopener" target="_blank">MÁV – vasúti utazási feltételek ↗</a></p>
+    </article>
+
+    <article class="card">
+      <span class="tag amber">Fakultatív program · Kiskunfélegyháza</span>
+      <h2>Felsőtemető taxival</h2>
+      <p><strong>Helyszín:</strong> <a class="inline-link" href="https://maps.app.goo.gl/w54zXBSep62oSTFp7?g_st=ac" rel="noopener" target="_blank">Felsőtemető – Google Maps ↗</a></p>
+      <p><strong>Tájékozódási pont:</strong> a ravatalozó előtt, a jobb oldalon keressétek az urnás sírokat, kissé diagonális irányban.</p>
+      <p><strong>A 46 perces teljes kiskunfélegyházi megállóból:</strong> kb. 30 percet szánjatok a taxira a vasútállomás–Felsőtemető–Akvárium Büfé útvonalon, és 10–15 percet egy gyors sörözésre az Akvárium Büfében. A taxival egyeztessétek előre a visszajutást a vasútállomásra is.</p>
+      <p><strong>Taxi rendelése:</strong> már Kistelekről induláskor, 14:05-kor telefonáljatok, és kérjetek felvételt a kiskunfélegyházi vasútállomáshoz.</p>
+      <div class="warn-card" style="margin-top:8px;">
+        <strong>Fontos:</strong> 14:26-kor érkeztek, a következő vonat 15:30-kor indul. A 30 perc taxi és a 10–15 perc sörözés együtt 40–45 perc, így csak kb. <strong>1–6 perc tartalék</strong> marad. Ezt nagyon feszes programként kezeljétek: a taxi menetidejét előre egyeztessétek, és a 15:30-as vonat elérését tartsátok elsődlegesnek. Ha a taxi késik vagy a menetidő hosszabb, hagyjátok ki a temetői kitérőt.
+      </div>
+      <div class="taxi-list">
+        <div class="taxi-item">
+          <span class="taxi-name">3G Turbo Taxi</span>
+          <a class="taxi-tel tabnum" href="tel:+36202668660">+36 20 266 8660</a>
+        </div>
+        <div class="taxi-item">
+          <span class="taxi-name">Gery a Taxi-s</span>
+          <a class="taxi-tel tabnum" href="tel:+36703819100">+36 70 381 9100</a>
+        </div>
+        <div class="taxi-item">
+          <span class="taxi-name">Taxi7</span>
+          <a class="taxi-tel tabnum" href="tel:+36703771717">+36 70 377 1717</a>
+        </div>
+        <div class="taxi-item">
+          <span class="taxi-name">Tuti Taxi</span>
+          <a class="taxi-tel tabnum" href="tel:+36706004463">+36 70 600 4463</a>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:10px;">A telefonszámok korábban összegyűjtött nyilvános helyi elérhetőségek; a működést, szabad kapacitást, árat és felvételi pontot indulás előtt telefonon ellenőrizzétek.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">Szabályok</span>
+      <h2>Számítások és fontos tudnivalók</h2>
+      <p><strong>Kocsmázási idő:</strong> a két vonat közötti időből az oda-vissza gyaloglást levonva, a fennmaradó idő 85%-ával számolva.</p>
+      <p><strong>Főszabály:</strong> minden megállóhelyen 1 sört kell inni, és a vonatúton minden megkezdett 100 km után további 1 sör jár. A Szeged–Cegléd közötti 118 km-es úton ez 2 vonatos sört jelent, így a 7 megállóval együtt összesen legalább 9 sörrel számoljatok. A rövidital opcionális, javíthatja a hangulatot.</p>
+      <p><strong>Menetrend:</strong> indulás előtt ellenőrizzétek a december 29-i járatokat és esetleges változásokat a <a class="inline-link" href="https://jegy.mav.hu/" rel="noopener" target="_blank">MÁV jegyértékesítő oldalán ↗</a> vagy a MÁV appban.</p>
+    </article>
+  </main>
+
+  <!-- TAB 4: CEGLÉD (All locations linked to Google Maps) -->
+  <main id="tab-cegled" class="pane hidden" role="tabpanel">
+    <article class="card">
+      <span class="tag">18:12 után</span>
+      <h3>Robi Falatozó</h3>
+      <p>2700 Cegléd, Mozdony utca 25. · kb. 85 m az állomástól.</p>
+      <div class="btn-grid-2" style="margin-top:10px;">
+        <a class="btn-link soft" href="https://www.google.com/maps/search/?api=1&amp;query=Robi+Falatozo+Mozdony+utca+25+Cegled" rel="noopener" target="_blank">Térkép ↗</a>
+        <a class="btn-link soft" href="https://www.google.com/maps/dir/?api=1&amp;origin=Cegl%C3%A9d%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Robi%20Falatoz%C3%B3%2C%20Cegl%C3%A9d&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="tag">Opcionális · Szállás</span>
+      <h3>BORG ApartmanHáz</h3>
+      <p>2700 Cegléd, Vécsei utca 24., Magyarország</p>
+      <div style="margin-top:10px;">
+        <a class="btn-link soft" style="width:100%;" href="https://www.google.com/maps/search/?api=1&amp;query=BORG+ApartmanHaz+Vecsei+utca+24+Cegled" rel="noopener" target="_blank">Útvonal / térkép ↗</a>
+      </div>
+    </article>
+
+    <article class="concert-card">
+      <span class="tag-concert">20:00 · KONCERT</span>
+      <h3>Kárpátia-koncert</h3>
+      <p><strong>Gál József Sportcsarnok</strong></p>
+      <p>2700 Cegléd, Rákóczi út 33.</p>
+      <p class="concert-cd tabnum" id="cegled-concert-cd">Kezdésig: —</p>
+      <div class="concert-actions">
+        <a class="hero-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gal+Jozsef+Sportcsarnok+Rakoczi+ut+33+Cegled" rel="noopener" target="_blank">Gál József Sportcsarnok · térkép ↗</a>
+        <a class="hero-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Cegl%C3%A9d%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=G%C3%A1l%20J%C3%B3zsef%20Sportcsarnok%2C%20Cegl%C3%A9d&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal az állomástól ↗</a>
+        <a class="hero-btn primary" href="https://www.karpatiazenekar.hu/concert-info.php?id=1652" rel="noopener" target="_blank">Jegyinfo: 7 500 Ft / 8 500 Ft ↗</a>
+      </div>
+    </article>
+
+    <p class="status-line">A sétaidők becslések. A vendéglátóhelyek és pénztárak nyitvatartása változhat; indulás előtt érdemes ellenőrizni.</p>
+  </main>
+
+  <!-- Hidden ?test=1 Debug Bar (invisible unless URL contains ?test=1) -->
+  <button type="button" id="test-fab" class="test-fab hidden">Teszt sáv</button>
+  <aside id="test-bar" class="test-bar hidden" aria-label="Teszt időutazás sáv">
+    <div class="test-head">
+      <span id="test-status" class="tabnum">Teszt mód · Valós idő</span>
+      <button type="button" id="test-collapse">Elrejt</button>
+    </div>
+    <div class="test-chips" id="test-presets">
+      <button type="button" class="test-chip active" data-sim="real">Valós idő</button>
+      <button type="button" class="test-chip" data-sim="10:45">10:45 · Előtte</button>
+      <button type="button" class="test-chip" data-sim="11:42">11:42 · Úton 🍺 (715)</button>
+      <button type="button" class="test-chip" data-sim="12:15">12:15 · Szatymaz</button>
+      <button type="button" class="test-chip" data-sim="12:58">12:58 · Úton (725)</button>
+      <button type="button" class="test-chip" data-sim="13:10">13:10 · Kocsmába</button>
+      <button type="button" class="test-chip" data-sim="13:30">13:30 · Kistelek</button>
+      <button type="button" class="test-chip" data-sim="13:52">13:52 · Állomásra</button>
+      <button type="button" class="test-chip" data-sim="14:40">14:40 · KKF taxi</button>
+      <button type="button" class="test-chip" data-sim="17:20">17:20 · Nagykőrös</button>
+      <button type="button" class="test-chip" data-sim="18:05">18:05 · Úton 🍺 (723)</button>
+      <button type="button" class="test-chip" data-sim="18:20">18:20 · Cegléd (kész)</button>
+    </div>
+    <div class="test-row-2">
+      <div class="test-mini">
+        <span>Sörök:</span>
+        <button type="button" class="test-chip" data-sim-beers="0">0/9</button>
+        <button type="button" class="test-chip" data-sim-beers="6">6/9</button>
+        <button type="button" class="test-chip" data-sim-beers="9">9/9</button>
+      </div>
+      <div class="test-mini">
+        <button type="button" class="test-chip" id="test-delay-plus">Késés +5 p</button>
+        <button type="button" class="test-chip" id="test-delay-zero">0 p</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BOTTOM MENU (Design A structure in B palette) -->
+  <nav class="bottom-nav" role="tablist" aria-label="Főmenü">
+    <button type="button" class="nav-btn active" role="tab" aria-selected="true" data-tab="live">
+      <span class="nav-ico" aria-hidden="true">⏱</span>
+      <span>Élő</span>
+    </button>
+    <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="route">
+      <span class="nav-ico" aria-hidden="true">🚆</span>
+      <span>Útvonal</span>
+    </button>
+    <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="info">
+      <span class="nav-ico" aria-hidden="true">🚕</span>
+      <span>Taxi/Jegy</span>
+    </button>
+    <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="cegled">
+      <span class="nav-ico" aria-hidden="true">🎸</span>
+      <span>Cegléd</span>
+    </button>
+  </nav>
 </div>
-<p class="date" style="margin-top:12px">Tipp: Androidon a böngésző menüjéből válaszd a „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz” lehetőséget.</p></header>
-<section aria-live="polite" class="live-section">
-<div class="card live-card">
-<div class="live-head"><h2>Élő útikövetés</h2><span class="live-indicator"><span class="live-dot"></span> A készülék órája alapján</span></div>
-<p class="live-clock" id="live-clock">Helyi idő betöltése…</p>
-<p class="live-status" id="live-status">Az út állapota betöltés alatt.</p>
-<div class="live-grid">
-<div><span class="live-label">Már magunk mögött hagytuk</span><strong id="live-passed">—</strong></div>
-<div><span class="live-label">Aktuális / következő állomás</span><strong id="live-next">—</strong></div>
-</div>
-<div class="countdown-grid">
-<div class="countdown"><span class="live-label">Következő indulásig</span><strong id="next-countdown">—</strong></div>
-<div class="countdown"><span class="live-label">Kárpátia-koncertig</span><strong id="concert-countdown">—</strong></div>
-</div>
-<div class="delay-panel"><label for="delay-minutes">Vonatkésés korrekciója</label><div class="delay-stepper"><button aria-label="Késés csökkentése 5 perccel" class="action-btn" id="delay-minus" type="button">− 5 perc</button><output aria-live="polite" id="delay-minutes">0 perc</output><button aria-label="Késés növelése 5 perccel" class="action-btn" id="delay-plus" type="button">+ 5 perc</button></div><p class="delay-status" id="delay-status">A gombokkal 5 percenként módosíthatjátok a menetrendet. A beállítás megmarad ezen a készüléken.</p></div>
-<div class="actions">
-<a class="action-btn primary" id="next-train-lookup" href="https://mavplusz.hu/#/?searchString=Ic%20715" rel="noopener" target="_blank">Következő vonat késése · MÁVPlusz ↗</a>
-<a class="action-btn" href="https://emma.mav.hu/" rel="noopener" target="_blank">MÁV EMMA · élő térkép ↗</a>
-<a class="action-btn" href="https://vonatinfo.mav.hu/" rel="noopener" target="_blank">MÁV Vonatinfó ↗</a>
-</div>
-<p class="note">A „Késés lekérdezése” gomb a MÁVPluszt nyitja meg, a következő vagy éppen igénybe vett vonat járatszámával előre kitöltött kereséssel. A késési adatot a MÁVPlusz felületén ellenőrizzétek; az oldal nem olvassa ki automatikusan a MÁVPlusz eredményét.</p>
-<p class="offline-pill" id="offline-status">Offline gyorsítótár ellenőrzése…</p>
-</div>
-</section>
-<section>
-<h2>Útvonal és megállók</h2>
-<div class="table-card">
-<table>
-<thead><tr>
-<th>Megálló</th><th>Érkezés</th><th>Továbbindulás · vonatszám</th>
-<th>Kocsma / büfé · térkép</th><th>Távolság, egyirányú séta</th>
-<th>Kocsmában tölthető idő</th><th>Vonatos sör</th><th>Jegypénztár</th>
-</tr></thead>
-<tbody><tr>
-<td data-label="Megálló"><strong>Szeged</strong></td>
-<td data-label="Érkezés">—</td>
-<td data-label="Továbbindulás · vonatszám">11:37 · IC 715</td>
-<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Szeged+vas%C3%BAt%C3%A1llom%C3%A1s+resti" rel="noopener" target="_blank">Szegedi vasúti resti<span aria-hidden="true"> ↗</span></a><small>A vasútállomás épületében</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td data-label="Távolság, egyirányú séta">0 m · helyben, az állomás épületében</td>
-<td data-label="Kocsmában tölthető idő">—</td>
-<td data-label="Vonatos sör">1 sör</td>
-<td data-label="Jegypénztár">Nyitva</td>
-</tr>
-<tr>
-<td data-label="Megálló"><strong>Szatymaz</strong></td>
-<td data-label="Érkezés">11:51 · IC 715</td>
-<td data-label="Továbbindulás · vonatszám">12:52 · IC 725</td>
-<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=100+Eves+Fogado+Vas+utca+3-5+Szatymaz" rel="noopener" target="_blank">100 Éves Fogadó<span aria-hidden="true"> ↗</span></a><small>Szatymaz, Vasút utca 3–5.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Szatymaz%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=100%20%C3%89ves%20Fogad%C3%B3%2C%20Szatymaz&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td data-label="Távolság, egyirányú séta">Az állomással szemben · kb. 1 perc</td>
-<td data-label="Kocsmában tölthető idő">50 perc</td>
-<td data-label="Vonatos sör">—</td>
-<td data-label="Jegypénztár">Nincs pénztár</td>
-</tr>
-<tr>
-<td data-label="Megálló"><strong>Kistelek</strong></td>
-<td data-label="Érkezés">13:04 · IC 725</td>
-<td data-label="Továbbindulás · vonatszám">14:05 · IC 735</td>
-<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kisteleki+Ifj%C3%BAs%C3%A1gi+H%C3%A1z%2C+Kistelek" rel="noopener" target="_blank">Presszó (Ifjúsági Ház mellett)<span aria-hidden="true"> ↗</span></a><small>Kistelek, Kossuth tér / Ifjúsági Ház környéke</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kistelek%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Kisteleki%20Ifj%C3%BAs%C3%A1gi%20H%C3%A1z%2C%20Kistelek&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td data-label="Távolság, egyirányú séta">Kb. 1 236 m · 15 perc</td>
-<td data-label="Kocsmában tölthető idő">26 perc</td>
-<td data-label="Vonatos sör">—</td>
-<td data-label="Jegypénztár">Nyitva · 15:20-ig</td>
-</tr>
-<tr>
-<td data-label="Megálló"><strong>Kiskunfélegyháza</strong></td>
-<td data-label="Érkezés">14:26 · IC 735</td>
-<td data-label="Továbbindulás · vonatszám">15:30 · IC 703</td>
-<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Akvarium+Bufe+Majsai+ut+5+Kiskunfelegyhaza" rel="noopener" target="_blank">Akvárium Büfé<span aria-hidden="true"> ↗</span></a><small>Kiskunfélegyháza, Majsai út 5.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kiskunf%C3%A9legyh%C3%A1za%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Akv%C3%A1rium%20B%C3%BCf%C3%A9%2C%20Kiskunf%C3%A9legyh%C3%A1za&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td data-label="Távolság, egyirányú séta">Kb. 350 m · 5 perc</td>
-<td data-label="Kocsmában tölthető idő">46 perc összesen<small>Opcionálisan: kb. 30 perc taxi + 10–15 perc sörözés</small></td>
-<td data-label="Vonatos sör">—</td>
-<td data-label="Jegypénztár">Nyitva</td>
-</tr>
-<tr>
-<td data-label="Megálló"><strong>Kecskemét</strong></td>
-<td data-label="Érkezés">15:46 · IC 703</td>
-<td data-label="Továbbindulás · vonatszám">16:48 · IC 713</td>
-<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Buszos+Kocsma+Bethlen+korut+10+Kecskemet" rel="noopener" target="_blank">Buszos Kocsma<span aria-hidden="true"> ↗</span></a><small>Kecskemét, Bethlen körút 10.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kecskem%C3%A9t%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Buszos%20Kocsma%2C%20Kecskem%C3%A9t&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td data-label="Távolság, egyirányú séta">264 m · 3 perc</td>
-<td data-label="Kocsmában tölthető idő">48 perc</td>
-<td data-label="Vonatos sör">—</td>
-<td data-label="Jegypénztár">Nyitva</td>
-</tr>
-<tr>
-<td data-label="Megálló"><strong>Nagykőrös</strong></td>
-<td data-label="Érkezés">16:59 · IC 713</td>
-<td data-label="Továbbindulás · vonatszám">18:00 · IC 723</td>
-<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Godor+Music+Pub+Kossuth+Lajos+ut+103+Nagykoros" rel="noopener" target="_blank">Gödör Music Pub<span aria-hidden="true"> ↗</span></a><small>Nagykőrös, Kossuth Lajos út 103.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nagyk%C5%91r%C3%B6s%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=G%C3%B6d%C3%B6r%20Music%20Pub%2C%20Nagyk%C5%91r%C3%B6s&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td data-label="Távolság, egyirányú séta">171 m · 2 perc</td>
-<td data-label="Kocsmában tölthető idő">48 perc</td>
-<td data-label="Vonatos sör">1 sör</td>
-<td data-label="Jegypénztár">18:00-ig</td>
-</tr>
-<tr>
-<td data-label="Megálló"><strong>Cegléd</strong></td>
-<td data-label="Érkezés">18:12 · IC 723</td>
-<td data-label="Továbbindulás · vonatszám">—</td>
-<td data-label="Kocsma / büfé · térkép"><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Robi+Falatozo+Mozdony+utca+25+Cegled" rel="noopener" target="_blank">Robi Falatozó<span aria-hidden="true"> ↗</span></a><small>Cegléd, Mozdony utca 25.</small><div class="route-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cegl%C3%A9d%20vas%C3%BAt%C3%A1llom%C3%A1s&amp;destination=Robi%20Falatoz%C3%B3%2C%20Cegl%C3%A9d&amp;travelmode=walking" rel="noopener" target="_blank">Gyalogos útvonal ↗</a></div></td>
-<td data-label="Távolság, egyirányú séta">85 m · 1 perc</td>
-<td data-label="Kocsmában tölthető idő">—</td>
-<td data-label="Vonatos sör">—</td>
-<td data-label="Jegypénztár">18:45-ig</td>
-</tr></tbody>
-</table>
-</div>
-<p class="note">A kocsma- és büfenevek Google Maps-keresésre mutatnak. A Presszó esetében a térképlink az Ifjúsági Ház környékén keres, mert a pontos üzletnév/cím nincs megerősítve.</p>
-</section>
-<section>
-<h2>Jegyvásárlás és útmegszakítás</h2>
-<div class="card">
-<p><strong>Szegeden, indulás előtt</strong> vegyétek meg a Szeged–Cegléd menetjegyet, és már a pénztárnál jelezzétek, hogy az utazást minden közbenső érkezési állomáson meg akarjátok szakítani. Kérjétek, hogy ezt a jegyen / szükséges bejelentésen rögzítsék.</p>
-<p><strong>Ha egy megállóhelyen nincs nyitva pénztár:</strong> még a leszállás előtt szóljatok a vonat jegyvizsgálójának, és kérjétek az útmegszakítás igazolását. Ne csak utólag próbáljátok intézni: az igazolás elmulasztása a továbbutazást érvénytelenné teheti.</p>
-<p class="note">Fontos: a MÁV szabályai szerint a jegyvásárláskor előre bejelentett útmegszakítást rögzíteni kell. Az általános szabály szerint a jegyet leszállás előtt a jegyvizsgálóval, vagy leszállás után egy órán belül az állomás ügyeletes alkalmazottjával kell igazoltatni, ha az útmegszakítás nem volt előre bejelentve. Az elektronikus jegyeknél külön korlátozás lehet, ezért ehhez a túrához a pénztárnál kérjetek kifejezetten megfelelő, útmegszakításra alkalmas jegyet. <a href="https://www.mavcsoport.hu/mav-szemelyszallitas/belfoldi-utazas/vasuti-utazasi-feltetelek-kivonata" rel="noopener" target="_blank">MÁV – vasúti utazási feltételek ↗</a></p>
-</div>
-</section>
-<section>
-<h2>Fakultatív program · Kiskunfélegyháza</h2>
-<div class="card">
-<span class="tag">Opcionális kitérő</span>
-<h3>Felsőtemető taxival</h3>
-<p><strong>Helyszín:</strong> <a href="https://maps.app.goo.gl/w54zXBSep62oSTFp7?g_st=ac" rel="noopener" target="_blank">Felsőtemető – Google Maps ↗</a></p>
-<p><strong>Tájékozódási pont:</strong> a ravatalozó előtt, a jobb oldalon keressétek az urnás sírokat, kissé diagonális irányban.</p>
-<p><strong>A 46 perces teljes kiskunfélegyházi megállóból:</strong> kb. 30 percet szánjatok a taxira a vasútállomás–Felsőtemető–Akvárium Büfé útvonalon, és 10–15 percet egy gyors sörözésre az Akvárium Büfében. A taxival egyeztessétek előre a visszajutást a vasútállomásra is.</p>
-<p><strong>Taxi rendelése:</strong> már Kistelekről induláskor, 14:05-kor telefonáljatok, és kérjetek felvételt a kiskunfélegyházi vasútállomáshoz.</p>
-<p><strong>Fontos:</strong> 14:26-kor érkeztek, a következő vonat 15:30-kor indul. A 30 perc taxi és a 10–15 perc sörözés együtt 40–45 perc, így csak kb. 1–6 perc tartalék marad. Ezt nagyon feszes programként kezeljétek: a taxi menetidejét előre egyeztessétek, és a 15:30-as vonat elérését tartsátok elsődlegesnek. Ha a taxi késik vagy a menetidő hosszabb, hagyjátok ki a temetői kitérőt.</p>
-<div class="taxi-list" style="margin-top:12px">
-<div class="taxi">3G Turbo Taxi<br/><a class="action-btn" href="tel:+36202668660">+36 20 266 8660</a></div>
-<div class="taxi">Gery a Taxi-s<br/><a class="action-btn" href="tel:+36703819100">+36 70 381 9100</a></div>
-<div class="taxi">Taxi7<br/><a class="action-btn" href="tel:+36703771717">+36 70 377 1717</a></div>
-<div class="taxi">Tuti Taxi<br/><a class="action-btn" href="tel:+36706004463">+36 70 600 4463</a></div>
-</div>
-<p class="note">A telefonszámok korábban összegyűjtött nyilvános helyi elérhetőségek; a működést, szabad kapacitást, árat és felvételi pontot indulás előtt telefonon ellenőrizzétek.</p>
-</div>
-</section>
-<section>
-<h2>Cegléd · érkezés utáni program</h2>
-<div class="grid">
-<article class="card">
-<span class="tag">18:12 után</span>
-<h3>Robi Falatozó</h3>
-<p>Rövid megálló a vasútállomás közelében.</p>
-<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Robi+Falatozo+Mozdony+utca+25+Cegled" rel="noopener" target="_blank">Megnyitás Google Mapsben ↗</a></p>
-</article>
-<article class="card">
-<span class="tag">Opcionális</span>
-<h3>Szállás átvétele</h3>
-<p><strong>BORG ApartmanHáz</strong></p>
-<p>2700 Cegléd, Vécsei utca 24, Magyarország</p>
-<p><a href="https://www.google.com/maps/search/?api=1&amp;query=BORG+ApartmanHaz+Vecsei+utca+24+Cegled" rel="noopener" target="_blank">Útvonal / térkép ↗</a></p>
-</article>
-<article class="card">
-<span class="tag">20:00</span>
-<h3>Kárpátia-koncert</h3>
-<p><strong>Gál József Sportcsarnok</strong></p>
-<p>2700 Cegléd, Rákóczi út 33.</p>
-<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Gal+Jozsef+Sportcsarnok+Rakoczi+ut+33+Cegled" rel="noopener" target="_blank">Megnyitás Google Mapsben ↗</a></p>
-<p><a href="https://www.karpatiazenekar.hu/concert-info.php?id=1652" rel="noopener" target="_blank"><strong>Elővételes jegy: 7 500 Ft · helyszínen: 8 500 Ft – jegyinformáció ↗</strong></a></p>
-</article>
-</div>
-</section>
-<section>
-<h2>Számítások és fontos tudnivalók</h2>
-<div class="callout">
-<p><strong>Kocsmázási idő:</strong> a két vonat közötti időből az oda-vissza gyaloglást levonva, a fennmaradó idő 85%-ával számolva.</p>
-<p><strong>Főszabály:</strong> minden megállóhelyen 1 sört kell inni, és a vonatúton minden megkezdett 100 km után további 1 sör jár. A Szeged–Cegléd közötti 118 km-es úton ez 2 vonatos sört jelent, így a 7 megállóval együtt összesen legalább 9 sörrel számoljatok. A rövidital opcionális, javíthatja a hangulatot.</p>
-<p><strong>Menetrend:</strong> a táblázat a korábban összeállított tervet mutatja. Indulás előtt ellenőrizzétek a december 29-i járatokat és esetleges változásokat a <a href="https://jegy.mav.hu/" rel="noopener" target="_blank">MÁV jegyértékesítő oldalán</a> vagy a MÁV appban.</p>
-</div>
-</section>
-<footer>
-      A sétaidők becslések. A vendéglátóhelyek és pénztárak nyitvatartása változhat; indulás előtt érdemes ellenőrizni.
-    </footer>
-</main>
+
 <script>
 (() => {
-  const date = '2026-12-29';
-  const stops = [
-    { name:'Szeged', depart:'11:37', train:'IC 715' },
-    { name:'Szatymaz', arrive:'11:51', depart:'12:52', train:'IC 725' },
-    { name:'Kistelek', arrive:'13:04', depart:'14:05', train:'IC 735' },
-    { name:'Kiskunfélegyháza', arrive:'14:26', depart:'15:30', train:'IC 703' },
-    { name:'Kecskemét', arrive:'15:46', depart:'16:48', train:'IC 713' },
-    { name:'Nagykőrös', arrive:'16:59', depart:'18:00', train:'IC 723' },
-    { name:'Cegléd', arrive:'18:12' }
-  ];
-  const byId = id => document.getElementById(id);
-  const at = (time, delay=0) => new Date(`${date}T${time}:00`).getTime() + delay*60000;
-  const fmtDuration = ms => {
-    if (ms <= 0) return 'most';
-    const sec = Math.floor(ms/1000), h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
-    return h ? `${h} ó ${m} p` : m ? `${m} p ${s} mp` : `${s} mp`;
-  };
-  let delay = Number(localStorage.getItem('resti-delay-min') || 0);
-  delay = Math.max(-30, Math.min(180, Math.round(delay/5)*5));
-  const delayDisplay = byId('delay-minutes');
-  const delayStatus = byId('delay-status');
-  function renderDelay() {
-    delayDisplay.textContent = `${delay > 0 ? '+' : ''}${delay} perc`;
-    delayStatus.textContent = delay === 0
-      ? 'Menetrend szerinti időpontok.'
-      : `A követés ${delay > 0 ? '+' : ''}${delay} perces korrekcióval számol.`;
-    localStorage.setItem('resti-delay-min', String(delay));
-    update();
-  }
-  byId('delay-minus').addEventListener('click', () => {
-    delay = Math.max(-30, delay - 5);
-    renderDelay();
-  });
-  byId('delay-plus').addEventListener('click', () => {
-    delay = Math.min(180, delay + 5);
-    renderDelay();
-  });
-  renderDelay();
-  const clock = byId('live-clock'), status=byId('live-status'), passed=byId('live-passed'), next=byId('live-next');
-  const trainLookup = byId('next-train-lookup');
-  function setTrainLookup(train) {
-    const normalized = (train || 'IC 715').replace(/\\s+/g, ' ').trim();
-    trainLookup.href = `https://mavplusz.hu/#/?searchString=${encodeURIComponent(normalized).replace(/%20/g, '%20')}`;
-    trainLookup.textContent = `Késés lekérdezése · ${normalized} ↗`;
-  }
-  setTrainLookup(stops[0].train);
-  function updateClock() {
-    clock.textContent = `A készülék helyi ideje: ${new Date().toLocaleString('hu-HU')}`;
-  }
-  function update() {
-    const now=Date.now(), day=new Date().toLocaleDateString('en-CA');
-    const shift = delay*60000;
-    const start=at(stops[0].depart,delay), end=at(stops[6].arrive,delay);
-    const concert = new Date(`${date}T20:00:00`).getTime();
-    const concertOpen = new Date(`${date}T18:30:00`).getTime();
-    byId('concert-countdown').textContent = now < concert ? fmtDuration(concert-now) : 'A koncert elkezdődött / véget ért';
-    const completed = stops.filter((s,i) => {
-      const t=s.depart || s.arrive;
-      return now >= at(t,delay);
-    });
-    passed.textContent = completed.length ? completed.map(s=>s.name).join(' · ') : 'Még egyik állomást sem';
-    if (day < date) {
-      setTrainLookup(stops[0].train);
-      status.textContent='Indulás előtt'; next.textContent=`Szeged · indulás ${stops[0].depart}`;
-      byId('next-countdown').textContent=fmtDuration(start-now); return;
-    }
-    if (day > date || now >= end) {
-      status.textContent='A tervezett túra véget ért.'; next.textContent='Nincs következő állomás';
-      byId('next-countdown').textContent='—'; return;
-    }
-    if (now < start) {
-      setTrainLookup(stops[0].train);
-      status.textContent='Indulás előtt'; next.textContent=`Szeged · indulás ${stops[0].depart}`;
-      byId('next-countdown').textContent=fmtDuration(start-now); return;
-    }
-    let found=false;
-    for(let i=1;i<stops.length;i++){
-      const s=stops[i], arr=at(s.arrive,delay), dep=s.depart?at(s.depart,delay):null;
-      if(now>=arr && (!dep || now<dep)){
-        status.textContent=`Most ${s.name} állomáson vagytok${dep?` · tervezett indulás ${new Date(dep).toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'})}`:''}`;
-        setTrainLookup(s.train || stops[i-1].train);
-        const n=stops[i+1];
-        next.textContent=n?`${n.name} · érkezés ${n.arrive}`:'Cegléd · végállomás';
-        const departure=dep || arr;
-        byId('next-countdown').textContent=dep?fmtDuration(dep-now):'Megérkeztetek';
-        found=true; break;
-      }
-      if(now<arr){
-        status.textContent=`Úton ${stops[i-1].name} és ${s.name} között.`;
-        setTrainLookup(stops[i-1].train);
-        next.textContent=`${s.name} · menetrend szerinti érkezés ${s.arrive}`;
-        byId('next-countdown').textContent=fmtDuration(arr-now);
-        found=true; break;
-      }
-    }
-    if(!found){status.textContent='A következő állomás meghatározása nem sikerült.';}
-    if(now>=concertOpen && now<concert) byId('concert-countdown').textContent=`Kapunyitás óta · ${fmtDuration(concert-now)} a kezdésig`;
-  }
-  updateClock(); update(); setInterval(updateClock,1000); setInterval(update,1000);
+  const APP_VERSION = 'v10';
+  const TOUR_DATE = '2026-12-29';
+  const TZ_OFFSET = '+01:00'; // Hungary winter time (CET)
+  const STORAGE_BEERS = 'resti-beers-v1';
+  const STORAGE_EXTRAS = 'resti-extras-v1';
+  const STORAGE_DELAY = 'resti-delays-v2';
 
-  const off=byId('offline-status');
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js').then(()=>off.textContent='Offline mód: gyorsítótár bekapcsolva (az élő késéshez internet kell).')
-      .catch(()=>off.textContent='Offline gyorsítótár nem érhető el ezen a megnyitási módon.');
-  } else off.textContent='Ez a böngésző nem támogatja az offline gyorsítótárat.';
+  const STOPS = [
+    {
+      name: 'Szeged', mono: 'SZG', beerId: 'szg',
+      arrive: null, depart: '11:37', train: 'IC 715',
+      pub: 'Szegedi vasúti resti',
+      address: 'A vasútállomás épületében',
+      walk: '0 m · helyben, az állomás épületében', walkMin: 0,
+      trainBeer: '1 sör (IC 715)',
+      ticket: 'Nyitva', ticketOk: true,
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Szeged+vas%C3%BAt%C3%A1llom%C3%A1s+resti',
+      walkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&destination=Szeged%20vas%C3%BAt%C3%A1llom%C3%A1s&travelmode=walking',
+      note: null
+    },
+    {
+      name: 'Szatymaz', mono: 'SZT', beerId: 'szt',
+      arrive: '11:51', depart: '12:52', train: 'IC 725',
+      pub: '100 Éves Fogadó',
+      address: 'Szatymaz, Vasút utca 3–5.',
+      walk: 'Az állomással szemben · kb. 1 perc', walkMin: 1,
+      trainBeer: null,
+      ticket: 'Nincs pénztár', ticketOk: false,
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=100+Eves+Fogado+Vas+utca+3-5+Szatymaz',
+      walkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Szatymaz%20vas%C3%BAt%C3%A1llom%C3%A1s&destination=100%20%C3%89ves%20Fogad%C3%B3%2C%20Szatymaz&travelmode=walking',
+      note: 'Nincs pénztár: még leszállás előtt szóljatok a jegyvizsgálónak!'
+    },
+    {
+      name: 'Kistelek', mono: 'KST', beerId: 'kst',
+      arrive: '13:04', depart: '14:05', train: 'IC 735',
+      pub: 'Presszó (Ifjúsági Ház mellett)',
+      address: 'Kistelek, Kossuth tér / Ifjúsági Ház környéke',
+      walk: 'Kb. 1 236 m · 15 perc', walkMin: 15,
+      trainBeer: null,
+      ticket: 'Nyitva · 15:20-ig', ticketOk: true,
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kisteleki+Ifj%C3%BAs%C3%A1gi+H%C3%A1z%2C+Kistelek',
+      walkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Kistelek%20vas%C3%BAt%C3%A1llom%C3%A1s&destination=Kisteleki%20Ifj%C3%BAs%C3%A1gi%20H%C3%A1z%2C%20Kistelek&travelmode=walking',
+      note: '14:05-kor induláskor rendeljétek a taxit Kiskunfélegyházára!'
+    },
+    {
+      name: 'Kiskunfélegyháza', mono: 'KKF', beerId: 'kkf',
+      arrive: '14:26', depart: '15:30', train: 'IC 703',
+      pub: 'Akvárium Büfé',
+      address: 'Kiskunfélegyháza, Majsai út 5.',
+      walk: 'Kb. 350 m · 5 perc', walkMin: 5,
+      trainBeer: null,
+      ticket: 'Nyitva', ticketOk: true,
+      taxiFlag: true,
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Akvarium+Bufe+Majsai+ut+5+Kiskunfelegyhaza',
+      walkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Kiskunf%C3%A9legyh%C3%A1za%20vas%C3%BAt%C3%A1llom%C3%A1s&destination=Akv%C3%A1rium%20B%C3%BCf%C3%A9%2C%20Kiskunf%C3%A9legyh%C3%A1za&travelmode=walking',
+      note: 'Opcionális Felsőtemető taxi: kb. 30 perc taxi + 10–15 perc sörözés (csak 1–6 perc tartalék!). Részletek a Taxi/Jegy fülön.'
+    },
+    {
+      name: 'Kecskemét', mono: 'KEC', beerId: 'kec',
+      arrive: '15:46', depart: '16:48', train: 'IC 713',
+      pub: 'Buszos Kocsma',
+      address: 'Kecskemét, Bethlen körút 10.',
+      walk: '264 m · 3 perc', walkMin: 3,
+      trainBeer: null,
+      ticket: 'Nyitva', ticketOk: true,
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Buszos+Kocsma+Bethlen+korut+10+Kecskemet',
+      walkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Kecskem%C3%A9t%20vas%C3%BAt%C3%A1llom%C3%A1s&destination=Buszos%20Kocsma%2C%20Kecskem%C3%A9t&travelmode=walking',
+      note: null
+    },
+    {
+      name: 'Nagykőrös', mono: 'NKR', beerId: 'nkr',
+      arrive: '16:59', depart: '18:00', train: 'IC 723',
+      pub: 'Gödör Music Pub',
+      address: 'Nagykőrös, Kossuth Lajos út 103.',
+      walk: '171 m · 2 perc', walkMin: 2,
+      trainBeer: '1 sör (IC 723)',
+      ticket: 'Nyitva · 18:00-ig', ticketOk: true,
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Godor+Music+Pub+Kossuth+Lajos+ut+103+Nagykoros',
+      walkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Nagyk%C5%91r%C3%B6s%20vas%C3%BAt%C3%A1llom%C3%A1s&destination=G%C3%B6d%C3%B6r%20Music%20Pub%2C%20Nagyk%C5%91r%C3%B6s&travelmode=walking',
+      note: 'A Nagykőrös–Cegléd szakaszon jár a 2. vonatos sör.'
+    },
+    {
+      name: 'Cegléd', mono: 'CEG', beerId: 'ceg',
+      arrive: '18:12', depart: null, train: null,
+      pub: 'Robi Falatozó',
+      address: 'Cegléd, Mozdony utca 25.',
+      walk: '85 m · 1 perc', walkMin: 1,
+      trainBeer: null,
+      ticket: 'Nyitva · 18:45-ig', ticketOk: true,
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Robi+Falatozo+Mozdony+utca+25+Cegled',
+      walkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Cegl%C3%A9d%20vas%C3%BAt%C3%A1llom%C3%A1s&destination=Robi%20Falatoz%C3%B3%2C%20Cegl%C3%A9d&travelmode=walking',
+      note: 'Szállás: BORG ApartmanHáz · Koncert: 20:00 Gál József Sportcsarnok.'
+    }
+  ];
+
+  // Exact train legs (delay applies strictly to the next/active train only)
+  const LEGS = STOPS.slice(0, -1).map((from, i) => ({
+    index: i,
+    train: from.train,
+    fromIdx: i,
+    toIdx: i + 1,
+    dep: from.depart,
+    arr: STOPS[i + 1].arrive
+  }));
+
+  // Chronological 9 minimum beers (B1 row)
+  const BEER_SLOTS = [
+    { id: 'szg', label: 'SZG', sub: 'Resti', title: 'Szeged · vasúti resti', kind: 'town' },
+    { id: 'ic1', label: 'V1', sub: '715', title: '1. vonatos sör (IC 715)', kind: 'train' },
+    { id: 'szt', label: 'SZT', sub: 'Fog.', title: 'Szatymaz · 100 Éves Fogadó', kind: 'town' },
+    { id: 'kst', label: 'KST', sub: 'Pr.', title: 'Kistelek · Presszó', kind: 'town' },
+    { id: 'kkf', label: 'KKF', sub: 'Akv.', title: 'Kiskunfélegyháza · Akvárium Büfé', kind: 'town' },
+    { id: 'kec', label: 'KEC', sub: 'Busz', title: 'Kecskemét · Buszos Kocsma', kind: 'town' },
+    { id: 'nkr', label: 'NKR', sub: 'Göd.', title: 'Nagykőrös · Gödör Music Pub', kind: 'town' },
+    { id: 'ic2', label: 'V2', sub: '723', title: '2. vonatos sör (IC 723)', kind: 'train' },
+    { id: 'ceg', label: 'CEG', sub: 'Robi', title: 'Cegléd · Robi Falatozó', kind: 'town' }
+  ];
+
+  const byId = id => document.getElementById(id);
+  const toMs = (hhmm, delayMin = 0) =>
+    new Date(`${TOUR_DATE}T${hhmm}:00${TZ_OFFSET}`).getTime() + delayMin * 60000;
+  const fmtHM = ms =>
+    new Date(ms).toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Budapest' });
+  const fmtDur = ms => {
+    if (ms <= 0) return 'most';
+    const sec = Math.floor(ms / 1000);
+    const d = Math.floor(sec / 86400);
+    const h = Math.floor((sec % 86400) / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    if (d > 0) return `${d} n ${h} ó`;
+    if (h > 0) return `${h} ó ${m} p`;
+    if (m > 0) return `${m} p ${String(s).padStart(2, '0')} mp`;
+    return `${s} mp`;
+  };
+  const fmtDurCompact = ms => {
+    if (ms <= 0) return 'most';
+    const min = Math.ceil(ms / 60000);
+    const d = Math.floor(min / 1440);
+    const h = Math.floor((min % 1440) / 60);
+    const m = min % 60;
+    if (d > 0) return `${d} n ${h} ó`;
+    if (h > 0) return `${h} ó ${m} p`;
+    return `${m} perc`;
+  };
+  const mavUrl = train => {
+    const normalized = (train || 'IC 715').replace(/\s+/g, ' ').trim();
+    return `https://mavplusz.hu/#/?searchString=${encodeURIComponent(normalized)}`;
+  };
+  const pad2 = n => String(n).padStart(2, '0');
+  const delayLabel = min => (min === 0 ? '0 p' : `${min > 0 ? '+' : ''}${min} p`);
+
+  // Load persisted state
+  function loadBeers() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_BEERS) || '[]');
+      const valid = new Set(BEER_SLOTS.map(b => b.id));
+      return new Set(Array.isArray(raw) ? raw.filter(id => valid.has(id)) : []);
+    } catch {
+      return new Set();
+    }
+  }
+  function saveBeers() {
+    try { localStorage.setItem(STORAGE_BEERS, JSON.stringify([...checkedBeers])); } catch {}
+  }
+
+  function loadDelayMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_DELAY) || '{}');
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        const clean = {};
+        const validTrains = new Set(LEGS.map(l => l.train));
+        for (const [train, mins] of Object.entries(raw)) {
+          if (validTrains.has(train) && Number.isFinite(mins)) {
+            const clamped = Math.max(-30, Math.min(180, Math.round(mins / 5) * 5));
+            if (clamped !== 0) clean[train] = clamped;
+          }
+        }
+        return clean;
+      }
+    } catch {}
+    return {};
+  }
+  function saveDelayMap() {
+    try { localStorage.setItem(STORAGE_DELAY, JSON.stringify(delayMap)); } catch {}
+  }
+
+  function loadExtras() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_EXTRAS) || '{}');
+      return {
+        beer: Math.max(0, Math.min(99, Number.isFinite(raw.beer) ? Math.round(raw.beer) : 0)),
+        tuske: Math.max(0, Math.min(99, Number.isFinite(raw.tuske) ? Math.round(raw.tuske) : 0))
+      };
+    } catch {
+      return { beer: 0, tuske: 0 };
+    }
+  }
+  function saveExtras() {
+    try { localStorage.setItem(STORAGE_EXTRAS, JSON.stringify(extras)); } catch {}
+  }
+
+  let activeTab = 'live';
+  let expandedStop = null;
+  let checkedBeers = loadBeers();
+  let extras = loadExtras();
+  let delayMap = loadDelayMap();
+  let lastActiveLegIdx = null;
+  let lastRouteSignature = '';
+  let lastHeroMode = '';
+  let lastContextKey = '';
+  let lastStopIdx = -1;
+
+  function legDelay(train) {
+    return delayMap[train] || 0;
+  }
+
+  function delayMapSig() {
+    return LEGS.map(l => `${l.train}:${legDelay(l.train)}`).join(',');
+  }
+
+  function clearDelaysFromLeg(fromLegIdx) {
+    let changed = false;
+    for (let i = fromLegIdx; i < LEGS.length; i++) {
+      const tr = LEGS[i].train;
+      if (delayMap[tr]) {
+        delete delayMap[tr];
+        changed = true;
+      }
+    }
+    if (changed) saveDelayMap();
+    return changed;
+  }
+
+  // Computes exact trip state where delay ONLY applies to the targeted next train
+  function computeState(now) {
+    const firstDep = toMs(LEGS[0].dep, legDelay(LEGS[0].train));
+    const lastArr = toMs(LEGS[LEGS.length - 1].arr, legDelay(LEGS[LEGS.length - 1].train));
+    const concertMs = toMs('20:00', 0);
+    const concertOpenMs = toMs('18:30', 0);
+
+    let concertText = now < concertMs
+      ? (now >= concertOpenMs ? `Kapunyitás óta · ${fmtDurCompact(concertMs - now)}` : fmtDurCompact(concertMs - now))
+      : 'A koncert elkezdődött / véget ért';
+
+    if (now < firstDep) {
+      return {
+        phase: 'before',
+        stopIdx: 0,
+        activeLegIdx: 0,
+        activeTrain: LEGS[0].train,
+        passedStops: 0,
+        depMs: firstDep,
+        arrMs: null,
+        countdownMs: firstDep - now,
+        concertMs,
+        concertText,
+        now
+      };
+    }
+
+    if (now >= lastArr) {
+      return {
+        phase: 'done',
+        stopIdx: STOPS.length - 1,
+        activeLegIdx: null,
+        activeTrain: null,
+        passedStops: STOPS.length,
+        depMs: null,
+        arrMs: lastArr,
+        countdownMs: 0,
+        concertMs,
+        concertText,
+        now
+      };
+    }
+
+    for (let i = 0; i < LEGS.length; i++) {
+      const leg = LEGS[i];
+      const d = legDelay(leg.train);
+      const depMs = toMs(leg.dep, d);
+      const arrMs = toMs(leg.arr, d);
+
+      // In transit on leg i
+      if (now >= depMs && now < arrMs) {
+        return {
+          phase: 'transit',
+          stopIdx: leg.toIdx,
+          activeLegIdx: i,
+          activeTrain: leg.train,
+          passedStops: leg.fromIdx + 1,
+          depMs,
+          arrMs,
+          countdownMs: arrMs - now,
+          concertMs,
+          concertText,
+          now
+        };
+      }
+
+      // Waiting at stop i+1 before next leg i+1 departs (Kocsmába / Kocsmában még / Állomásra)
+      if (i < LEGS.length - 1) {
+        const nextLeg = LEGS[i + 1];
+        const nextDepMs = toMs(nextLeg.dep, legDelay(nextLeg.train));
+        if (now >= arrMs && now < nextDepMs) {
+          const stop = STOPS[i + 1];
+          const walkMs = stop.walkMin * 60000;
+          const totalMs = nextDepMs - arrMs;
+          const pubArriveMs = arrMs + walkMs;
+          const pubDurationMs = Math.max(0, (totalMs - 2 * walkMs) * 0.85);
+          const leavePubMs = pubArriveMs + pubDurationMs;
+
+          let subPhase = 'to-station';
+          let subCountdownMs = nextDepMs - now;
+          if (pubDurationMs <= 0) {
+            subPhase = 'to-station';
+            subCountdownMs = nextDepMs - now;
+          } else if (now < pubArriveMs) {
+            subPhase = 'to-pub';
+            subCountdownMs = pubArriveMs - now;
+          } else if (now < leavePubMs) {
+            subPhase = 'at-pub';
+            subCountdownMs = leavePubMs - now;
+          } else {
+            subPhase = 'to-station';
+            subCountdownMs = nextDepMs - now;
+          }
+
+          return {
+            phase: 'at',
+            subPhase,
+            stopIdx: i + 1,
+            activeLegIdx: i + 1,
+            activeTrain: nextLeg.train,
+            passedStops: i + 1,
+            depMs: nextDepMs,
+            arrMs,
+            pubArriveMs,
+            leavePubMs,
+            pubLeftMs: Math.max(0, leavePubMs - now),
+            countdownMs: subCountdownMs,
+            concertMs,
+            concertText,
+            now
+          };
+        }
+      }
+    }
+
+    // Fallback (rare overlap when an earlier train's delay pushes arrival past next train's scheduled departure)
+    const fallbackIdx = Math.min(LEGS.length - 1, Math.max(0, LEGS.findIndex(l => now < toMs(l.arr, legDelay(l.train)))));
+    const leg = LEGS[fallbackIdx];
+    const arrMs = toMs(leg.arr, legDelay(leg.train));
+    return {
+      phase: 'transit',
+      stopIdx: leg.toIdx,
+      activeLegIdx: fallbackIdx,
+      activeTrain: leg.train,
+      passedStops: fallbackIdx + 1,
+      depMs: toMs(leg.dep, legDelay(leg.train)),
+      arrMs,
+      countdownMs: Math.max(0, arrMs - now),
+      concertMs,
+      concertText,
+      now
+    };
+  }
+
+  // Unlock schedule: Szeged is available from start; train beers unlock at departure;
+  // town beers unlock once the incoming train arrives (accounting for its delay).
+  function getBeerUnlockMs(slotId) {
+    switch (slotId) {
+      case 'szg': return 0;
+      case 'ic1': return toMs(LEGS[0].dep, legDelay(LEGS[0].train));
+      case 'szt': return toMs(LEGS[0].arr, legDelay(LEGS[0].train));
+      case 'kst': return toMs(LEGS[1].arr, legDelay(LEGS[1].train));
+      case 'kkf': return toMs(LEGS[2].arr, legDelay(LEGS[2].train));
+      case 'kec': return toMs(LEGS[3].arr, legDelay(LEGS[3].train));
+      case 'nkr': return toMs(LEGS[4].arr, legDelay(LEGS[4].train));
+      case 'ic2': return toMs(LEGS[5].dep, legDelay(LEGS[5].train));
+      case 'ceg': return toMs(LEGS[5].arr, legDelay(LEGS[5].train));
+      default: return 0;
+    }
+  }
+  let lastBeerUnlockSig = '';
+
+  // Render B1 9-button beer counter + extra sör & extra tüske counters
+  function renderBeerCounter(now = getNow()) {
+    const base = checkedBeers.size;
+    const totalBeer = base + extras.beer;
+    const extraParts = [];
+    if (extras.beer > 0) extraParts.push(`+${extras.beer} sör`);
+    if (extras.tuske > 0) extraParts.push(`+${extras.tuske} tüske`);
+    const extraSuffix = extraParts.length ? ` · ${extraParts.join(' · ')}` : '';
+
+    byId('beer-count').textContent = `${base} / 9${extraSuffix}${base >= 9 ? ' 🎉' : ''}`;
+    byId('header-beer-count').textContent = `${totalBeer}/9${extras.tuske > 0 ? ` · ${extras.tuske}🥃` : ''}`;
+    byId('done-beer-stat').textContent = `${totalBeer}/9${extras.tuske > 0 ? ` +${extras.tuske}🥃` : ''}`;
+    byId('done-badge').textContent = base >= 9
+      ? (extras.beer > 0 || extras.tuske > 0 ? '👑 Legenda resti-mester!' : '🏆 Arany resti-mester!')
+      : base >= 6
+        ? '😔 Ez most PP volt'
+        : '✅ Út teljesítve!';
+
+    const beerOut = byId('extra-beer-out');
+    beerOut.textContent = String(extras.beer);
+    beerOut.classList.toggle('has-val', extras.beer > 0);
+    const tuskeOut = byId('extra-tuske-out');
+    tuskeOut.textContent = String(extras.tuske);
+    tuskeOut.classList.toggle('has-val', extras.tuske > 0);
+
+    lastBeerUnlockSig = BEER_SLOTS.map(slot => (now >= getBeerUnlockMs(slot.id) ? '1' : '0')).join('');
+
+    byId('beer-grid').innerHTML = BEER_SLOTS.map(slot => {
+      const active = checkedBeers.has(slot.id);
+      const unlocked = now >= getBeerUnlockMs(slot.id);
+      const disabled = !unlocked && !active;
+      const tip = disabled ? `${slot.title} (elérhető érkezéskor)` : slot.title;
+      return `<button type="button" class="beer-btn${slot.kind === 'train' ? ' train' : ''}${active ? ' active' : ''}" data-beer="${slot.id}" aria-pressed="${active}" title="${tip}"${disabled ? ' disabled' : ''}>
+        <span>${slot.label}</span>
+        <span class="beer-sub">${active ? '✓' : slot.sub}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function adjustExtra(kind, delta) {
+    extras[kind] = Math.max(0, Math.min(99, extras[kind] + delta));
+    saveExtras();
+    renderBeerCounter();
+  }
+
+  // Render B2 vertical rail timeline (re-rendered only when signature changes)
+  function renderRouteTimeline(st) {
+    const curDelay = st.activeTrain ? legDelay(st.activeTrain) : 0;
+    const pastDelayedCount = LEGS.filter((l, i) =>
+      (st.phase === 'done' || (st.activeLegIdx !== null && i < st.activeLegIdx)) && legDelay(l.train) !== 0
+    ).length;
+
+    let delayInfo = 'Menetrend szerint';
+    if (curDelay !== 0) {
+      delayInfo = `Késés: ${st.activeTrain} (${delayLabel(curDelay)})`;
+    } else if (pastDelayedCount > 0) {
+      delayInfo = `Aktuális: pontos · ${pastDelayedCount} korábbi késés`;
+    }
+    byId('route-delay-summary').textContent = delayInfo;
+
+    const sig = `${st.phase}|${st.stopIdx}|${st.passedStops}|${delayMapSig()}|${expandedStop}|${[...checkedBeers].sort().join(',')}`;
+    if (sig === lastRouteSignature) return;
+    lastRouteSignature = sig;
+
+    byId('route-timeline').innerHTML = STOPS.map((s, i) => {
+      const incomingLeg = i > 0 ? LEGS[i - 1] : null;
+      const outgoingLeg = i < LEGS.length ? LEGS[i] : null;
+      const arrDelay = incomingLeg ? legDelay(incomingLeg.train) : 0;
+      const depDelay = outgoingLeg ? legDelay(outgoingLeg.train) : 0;
+
+      const arrMs = s.arrive ? toMs(s.arrive, arrDelay) : null;
+      const depMs = s.depart ? toMs(s.depart, depDelay) : null;
+      const arrActual = arrMs ? fmtHM(arrMs) : null;
+      const depActual = depMs ? fmtHM(depMs) : null;
+
+      // Dynamic pub time based on delayed arrival/departure of the two trains bounding this stop
+      let pubText = '—';
+      let pubTone = 'neutral';
+      let pubNoteExtra = '';
+      if (arrMs && depMs) {
+        const rawMin = Math.round(((depMs - arrMs) / 60000 - 2 * s.walkMin) * 0.85);
+        if (rawMin <= 0) {
+          pubText = '0 perc · szoros!';
+          pubTone = 'danger';
+          pubNoteExtra = 'Az érkezési késés miatt a csatlakozás veszélyben van!';
+        } else {
+          pubText = `${rawMin} perc`;
+          pubTone = s.taxiFlag || (arrDelay !== 0 || depDelay !== 0) ? 'warn' : '';
+          if (arrDelay !== 0 || depDelay !== 0) {
+            pubNoteExtra = `A korrekcióval számolt kocsmázási idő (${arrDelay ? `${incomingLeg.train}: ${delayLabel(arrDelay)}` : ''}${arrDelay && depDelay ? ', ' : ''}${depDelay ? `${outgoingLeg.train}: ${delayLabel(depDelay)}` : ''}).`;
+          }
+        }
+      } else if (!arrMs) {
+        pubText = 'Indulás';
+      } else {
+        pubText = 'Végállomás';
+      }
+
+      const isCurrent = (st.phase === 'at' || st.phase === 'transit') && i === st.stopIdx;
+      const isPassed = st.phase === 'done' || (st.phase !== 'before' && i < st.passedStops);
+      const beerDone = checkedBeers.has(s.beerId);
+      const dotCls = isCurrent ? 'current' : beerDone ? 'beer-done' : isPassed ? 'passed' : '';
+      const open = expandedStop === i;
+
+      const arrHtml = s.arrive
+        ? (arrDelay !== 0 ? `<s>${s.arrive}</s>${arrActual}` : s.arrive)
+        : 'Ind.';
+      const depHtml = s.depart
+        ? (depDelay !== 0 ? `<s>${s.depart}</s>${depActual}` : s.depart)
+        : 'Cél';
+      const delayChips = [
+        arrDelay !== 0 ? `<span class="delay-tag">${incomingLeg.train} ${delayLabel(arrDelay)}</span>` : '',
+        depDelay !== 0 ? `<span class="delay-tag">${outgoingLeg.train} ${delayLabel(depDelay)}</span>` : ''
+      ].join('');
+
+      return `
+        <div class="tl-item">
+          <div class="tl-dot ${dotCls}"></div>
+          <div class="stop-card${isCurrent ? ' current' : ''}">
+            <button type="button" class="stop-toggle" data-exp="${i}" aria-expanded="${open}">
+              <div class="stop-row-1">
+                <span class="stop-name">
+                  <span class="stop-mono${beerDone ? ' done' : ''}">${s.mono}</span>
+                  <span>${s.name}</span>
+                </span>
+                <span class="stop-times tabnum">${arrHtml} → ${depHtml}${delayChips}</span>
+              </div>
+              <div class="stop-row-2">
+                <span class="stop-pub-trunc">${s.pub}</span>
+                <span class="stop-badges">
+                  ${s.trainBeer ? `<span class="train-chip">🍺 ${s.train ? s.train : ''}</span>` : ''}
+                  <span class="pub-time-pill tabnum${pubTone ? ` ${pubTone}` : ''}">${pubText}</span>
+                </span>
+              </div>
+            </button>
+            ${open ? `
+              <div class="stop-details">
+                <div class="stop-details-grid">
+                  <div><strong>Hely:</strong> ${s.pub} · ${s.address}</div>
+                  <div><strong>Séta:</strong> ${s.walk}</div>
+                  <div><strong>Jegypénztár:</strong> <span class="${s.ticketOk ? 'ticket-open' : 'ticket-closed'}">${s.ticket}</span></div>
+                  ${s.train ? `<div><strong>Továbbindulás:</strong> ${depActual}${depDelay ? ` (eredeti: ${s.depart})` : ''} · ${s.train}</div>` : ''}
+                  ${s.trainBeer ? `<div><strong>Vonatos sör:</strong> ${s.trainBeer}</div>` : ''}
+                </div>
+                ${pubNoteExtra ? `<div class="stop-note warn">${pubNoteExtra}</div>` : ''}
+                ${s.note ? `<div class="stop-note${s.taxiFlag ? ' warn' : ''}">${s.note}</div>` : ''}
+                <div class="stop-actions">
+                  <a class="btn-link soft" href="${s.mapUrl}" rel="noopener" target="_blank">Térkép ↗</a>
+                  <a class="btn-link soft" href="${s.walkUrl}" rel="noopener" target="_blank">Gyalog ↗</a>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderContextCard(st) {
+    const key = `${st.phase}|${st.stopIdx}|${legDelay('IC 715')}`;
+    if (key === lastContextKey) return;
+    lastContextKey = key;
+
+    const el = byId('live-context-card');
+    if (st.phase === 'before') {
+      const startStr = fmtHM(toMs('11:37', legDelay('IC 715')));
+      el.innerHTML = `
+        <div class="card">
+          <h3>Első lépés: Szeged vasútállomás</h3>
+          <p class="muted">A pénztárnál kérjetek útmegszakításra alkalmas Szeged–Cegléd menetjegyet minden közbenső állomásra! Indulás: <strong>${startStr} · IC 715</strong>.</p>
+        </div>`;
+      return;
+    }
+
+    if (st.phase === 'done') {
+      el.innerHTML = `
+        <div class="card">
+          <h3>Esti program · Cegléd</h3>
+          <p class="muted">Következő állomások: <strong>Robi Falatozó</strong> (85 m), opcionálisan <strong>BORG ApartmanHáz</strong> (Vécsei u. 24.), majd <strong>20:00 Kárpátia-koncert</strong> (Gál József Sportcsarnok).</p>
+        </div>`;
+      return;
+    }
+
+    const curStop = STOPS[st.stopIdx];
+    if (curStop.taxiFlag) {
+      el.innerHTML = `
+        <div class="warn-card">
+          <strong>Felsőtemető taxi (Kiskunfélegyháza):</strong> 30 perc taxi + 10–15 perc sörözés = csak <strong>1–6 perc tartalék</strong> a 15:30-as IC 703-ig! Részletek és telefonszámok:
+          <button type="button" class="text-btn" data-go-tab="info" style="padding:0 2px; text-decoration:underline;">Taxi/Jegy fül →</button>
+        </div>`;
+      return;
+    }
+
+    if (st.stopIdx === 2) {
+      el.innerHTML = `
+        <div class="warn-card">
+          <strong>Emlékeztető Kistelekről:</strong> ha tervezitek a Felsőtemető taxit Kiskunfélegyházán, <strong>14:05-kor induláskor</strong> rendeljétek meg a taxit!
+          <button type="button" class="text-btn" data-go-tab="info" style="padding:0 2px; text-decoration:underline;">Telefonszámok →</button>
+        </div>`;
+      return;
+    }
+
+    el.innerHTML = '';
+  }
+
+  function updateHeaderAndLive(st) {
+    const hero = byId('hero');
+    const isLiveTab = activeTab === 'live';
+
+    const heroMode = isLiveTab ? st.phase : 'compact';
+    if (heroMode !== lastHeroMode) {
+      lastHeroMode = heroMode;
+      hero.className = 'hero' +
+        (heroMode === 'before' ? ' hero-pre' : '') +
+        (heroMode === 'done' ? ' hero-done' : '') +
+        (heroMode === 'compact' ? ' hero-compact' : '');
+      byId('hero-pre-body').classList.toggle('hidden', heroMode !== 'before');
+      byId('hero-live-body').classList.toggle('hidden', heroMode !== 'at' && heroMode !== 'transit');
+      byId('hero-done-body').classList.toggle('hidden', heroMode !== 'done');
+      byId('hero-compact-body').classList.toggle('hidden', heroMode !== 'compact');
+      byId('header-beer-pill').classList.toggle('hidden', isLiveTab);
+    }
+
+    const titles = {
+      route: 'Útvonal és megállók',
+      info: 'Taxi & Jegyinfó',
+      cegled: 'Cegléd · Esti program'
+    };
+    if (!isLiveTab) byId('hero-compact-title').textContent = titles[activeTab] || '';
+
+    // Live clock
+    const nowDate = new Date(st.now);
+    byId('live-clock').textContent = nowDate.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' });
+    byId('concert-pill-val').textContent = st.concertText;
+    byId('cegled-concert-cd').textContent = `Kezdésig: ${st.concertText}`;
+    byId('done-concert-stat').textContent = st.concertText;
+
+    // Update phase-specific Hero values (text-only updates, no DOM churn!)
+    if (st.phase === 'before') {
+      const totalSec = Math.floor(st.countdownMs / 1000);
+      byId('cd-days').textContent = pad2(Math.floor(totalSec / 86400));
+      byId('cd-hrs').textContent = pad2(Math.floor((totalSec % 86400) / 3600));
+      byId('cd-mins').textContent = pad2(Math.floor((totalSec % 3600) / 60));
+      byId('cd-secs').textContent = pad2(totalSec % 60);
+      const d = legDelay('IC 715');
+      byId('pre-sub').textContent = `2026. dec. 29., kedd · ${fmtHM(st.depMs)}${d ? ` (eredeti: 11:37, ${delayLabel(d)})` : ''} · IC 715`;
+      const mavBtn = byId('pre-mav-btn');
+      mavBtn.href = mavUrl('IC 715');
+    } else if (st.phase === 'at' || st.phase === 'transit') {
+      const stop = STOPS[st.stopIdx];
+      if (st.phase === 'at') {
+        const nextDepDelay = legDelay(st.activeTrain);
+        const delayTag = nextDepDelay ? ` (${delayLabel(nextDepDelay)})` : '';
+        if (st.subPhase === 'to-pub') {
+          byId('live-eyebrow').textContent = 'Séta a kocsmába';
+          byId('live-title').textContent = stop.pub;
+          byId('live-sub').textContent = `${stop.name} · ${stop.walk} · tovább ${fmtHM(st.depMs)}${delayTag}`;
+          byId('live-stat-label').textContent = 'Kocsmába';
+          byId('live-stat-val').textContent = fmtDur(st.countdownMs);
+        } else if (st.subPhase === 'at-pub') {
+          byId('live-eyebrow').textContent = 'Most itt iszunk';
+          byId('live-title').textContent = stop.name;
+          byId('live-sub').textContent = `${stop.pub} · tovább ${fmtHM(st.depMs)}${delayTag} · ${st.activeTrain}`;
+          byId('live-stat-label').textContent = 'Kocsmában még';
+          byId('live-stat-val').textContent = st.pubLeftMs > 0 ? fmtDur(st.pubLeftMs) : 'Indulás!';
+        } else {
+          byId('live-eyebrow').textContent = 'Vissza az állomásra';
+          byId('live-title').textContent = `${stop.name} állomás`;
+          byId('live-sub').textContent = `Indulás ${fmtHM(st.depMs)}${delayTag} · ${st.activeTrain} · ${stop.walkMin} p séta`;
+          byId('live-stat-label').textContent = 'Állomásra';
+          byId('live-stat-val').textContent = fmtDur(st.countdownMs);
+        }
+      } else {
+        const leg = LEGS[st.activeLegIdx];
+        const fromStop = STOPS[leg.fromIdx];
+        const hasTrainBeer = Boolean(fromStop.trainBeer);
+        const arrDelay = legDelay(st.activeTrain);
+        byId('live-eyebrow').textContent = `Úton · ${st.activeTrain}`;
+        byId('live-title').textContent = `${fromStop.name}${hasTrainBeer ? ' 🍺' : ''} → ${stop.name}`;
+        byId('live-sub').textContent = `Érkezés ${fmtHM(st.arrMs)}${arrDelay ? ` (${delayLabel(arrDelay)})` : ''} · ${stop.pub}`;
+        byId('live-stat-label').textContent = 'Érkezésig';
+        byId('live-stat-val').textContent = fmtDur(st.countdownMs);
+      }
+      if (lastStopIdx !== st.stopIdx) {
+        lastStopIdx = st.stopIdx;
+        byId('live-map-btn').href = stop.mapUrl;
+        byId('live-walk-btn').href = stop.walkUrl;
+      }
+      const liveMav = byId('live-mav-btn');
+      liveMav.href = mavUrl(st.activeTrain);
+      liveMav.textContent = `${st.activeTrain} késés ↗`;
+    }
+
+    // Update Delay Stepper (NEXT TRAIN ONLY)
+    const delayCard = byId('delay-card');
+    if (st.phase === 'done' || !st.activeTrain) {
+      delayCard.classList.add('hidden');
+    } else {
+      delayCard.classList.remove('hidden');
+      const d = legDelay(st.activeTrain);
+      const leg = LEGS[st.activeLegIdx];
+      const fromStop = STOPS[leg.fromIdx];
+      const fromLabel = st.phase === 'transit' && fromStop.trainBeer ? `${fromStop.name} 🍺` : fromStop.name;
+      byId('delay-title').textContent = `Késés · csak ${st.activeTrain}`;
+      byId('delay-sub').textContent = `${fromLabel} (${leg.dep}) → ${STOPS[leg.toIdx].name} (${leg.arr})`;
+      const out = byId('delay-out');
+      out.textContent = delayLabel(d);
+      out.classList.toggle('shifted', d !== 0);
+
+      const resetRow = byId('delay-reset-row');
+      if (d !== 0) {
+        resetRow.classList.remove('hidden');
+        byId('delay-impact-text').textContent = `${st.activeTrain} új idő: ${fmtHM(toMs(leg.dep, d))} → ${fmtHM(toMs(leg.arr, d))}`;
+      } else {
+        resetRow.classList.add('hidden');
+      }
+    }
+
+    renderContextCard(st);
+    renderRouteTimeline(st);
+  }
+
+  const isTestMode = new URLSearchParams(window.location.search).get('test') === '1';
+  let testOffsetMs = 0;
+  let activeSimPreset = 'real';
+  const getNow = () => Date.now() + testOffsetMs;
+
+  function switchTab(tab) {
+    if (!['live', 'route', 'info', 'cegled'].includes(tab)) return;
+    activeTab = tab;
+    document.querySelectorAll('[role="tabpanel"]').forEach(el => {
+      el.classList.toggle('hidden', el.id !== `tab-${tab}`);
+    });
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      const isActive = btn.dataset.tab === tab;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+    // Auto-expand current stop on first visit to Útvonal
+    if (tab === 'route' && expandedStop === null) {
+      const st = computeState(getNow());
+      expandedStop = st.stopIdx;
+      lastRouteSignature = '';
+    }
+    tick();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function adjustDelay(delta) {
+    const st = computeState(getNow());
+    if (!st.activeTrain) return;
+    const current = legDelay(st.activeTrain);
+    const next = Math.max(-30, Math.min(180, current + delta));
+    if (next === 0) delete delayMap[st.activeTrain];
+    else delayMap[st.activeTrain] = next;
+    saveDelayMap();
+    lastRouteSignature = '';
+    tick();
+  }
+
+  function tick() {
+    const now = getNow();
+    let st = computeState(now);
+    // Keep past trains' delays as history, but reset current & upcoming when moving to a new leg/station
+    if (st.activeLegIdx !== null && lastActiveLegIdx !== null && st.activeLegIdx > lastActiveLegIdx) {
+      if (clearDelaysFromLeg(st.activeLegIdx)) {
+        lastRouteSignature = '';
+        lastContextKey = '';
+        st = computeState(now);
+      }
+    }
+    lastActiveLegIdx = st.activeLegIdx;
+    const unlockSig = BEER_SLOTS.map(slot => (now >= getBeerUnlockMs(slot.id) ? '1' : '0')).join('');
+    if (unlockSig !== lastBeerUnlockSig) {
+      renderBeerCounter(now);
+    }
+    updateHeaderAndLive(st);
+    if (isTestMode) {
+      const d = new Date(now);
+      const label = activeSimPreset === 'real'
+        ? `Teszt · Valós idő (${d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit', second: '2-digit' })})`
+        : `Teszt · 2026-12-29 ${d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+      byId('test-status').textContent = label;
+    }
+  }
+
+  // Event listeners
+  document.body.addEventListener('click', e => {
+    const navBtn = e.target.closest('[data-tab]');
+    if (navBtn) { switchTab(navBtn.dataset.tab); return; }
+
+    const goBtn = e.target.closest('[data-go-tab]');
+    if (goBtn) { switchTab(goBtn.dataset.goTab); return; }
+
+    const beerBtn = e.target.closest('[data-beer]');
+    if (beerBtn) {
+      if (beerBtn.disabled) return;
+      const id = beerBtn.dataset.beer;
+      if (checkedBeers.has(id)) checkedBeers.delete(id);
+      else checkedBeers.add(id);
+      saveBeers();
+      renderBeerCounter();
+      lastRouteSignature = '';
+      tick();
+      return;
+    }
+
+    const expBtn = e.target.closest('[data-exp]');
+    if (expBtn) {
+      const idx = Number(expBtn.dataset.exp);
+      expandedStop = expandedStop === idx ? null : idx;
+      lastRouteSignature = '';
+      tick();
+      return;
+    }
+  });
+
+  byId('extra-beer-minus').addEventListener('click', () => adjustExtra('beer', -1));
+  byId('extra-beer-plus').addEventListener('click', () => adjustExtra('beer', 1));
+  byId('extra-tuske-minus').addEventListener('click', () => adjustExtra('tuske', -1));
+  byId('extra-tuske-plus').addEventListener('click', () => adjustExtra('tuske', 1));
+
+  byId('delay-minus').addEventListener('click', () => adjustDelay(-5));
+  byId('delay-plus').addEventListener('click', () => adjustDelay(5));
+  byId('delay-reset').addEventListener('click', () => {
+    const st = computeState(getNow());
+    if (st.activeTrain && delayMap[st.activeTrain]) {
+      delete delayMap[st.activeTrain];
+      saveDelayMap();
+    }
+    lastRouteSignature = '';
+    tick();
+  });
+
+  // Connectivity indicator
+  function updateOnlineDot() {
+    const dot = byId('conn-dot');
+    dot.classList.toggle('ok', navigator.onLine);
+    dot.classList.toggle('off', !navigator.onLine);
+  }
+  window.addEventListener('online', updateOnlineDot);
+  window.addEventListener('offline', updateOnlineDot);
+  updateOnlineDot();
+
+  // Optional ?test=1 debug bar controller
+  if (isTestMode) {
+    const testBar = byId('test-bar');
+    const testFab = byId('test-fab');
+    testBar.classList.remove('hidden');
+
+    byId('test-collapse').addEventListener('click', () => {
+      testBar.classList.add('hidden');
+      testFab.classList.remove('hidden');
+    });
+    testFab.addEventListener('click', () => {
+      testFab.classList.add('hidden');
+      testBar.classList.remove('hidden');
+    });
+
+    byId('test-presets').addEventListener('click', e => {
+      const btn = e.target.closest('[data-sim]');
+      if (!btn) return;
+      const val = btn.dataset.sim;
+      activeSimPreset = val;
+      const targetNow = val === 'real' ? Date.now() : toMs(val, 0);
+      testOffsetMs = val === 'real' ? 0 : targetNow - Date.now();
+      // Keep past trains' delays as history, reset current & upcoming when jumping forward to a new leg
+      const scheduledLegIdx = (() => {
+        if (targetNow < toMs(LEGS[0].dep, 0)) return 0;
+        if (targetNow >= toMs(LEGS[LEGS.length - 1].arr, 0)) return LEGS.length;
+        for (let i = 0; i < LEGS.length; i++) {
+          const leg = LEGS[i];
+          if (targetNow >= toMs(leg.dep, 0) && targetNow < toMs(leg.arr, 0)) return i;
+          if (i < LEGS.length - 1 && targetNow >= toMs(leg.arr, 0) && targetNow < toMs(LEGS[i + 1].dep, 0)) {
+            return i + 1;
+          }
+        }
+        return LEGS.length;
+      })();
+      if (lastActiveLegIdx !== null && scheduledLegIdx > lastActiveLegIdx) {
+        clearDelaysFromLeg(scheduledLegIdx);
+      }
+      document.querySelectorAll('#test-presets .test-chip').forEach(b => {
+        b.classList.toggle('active', b === btn);
+      });
+      expandedStop = null;
+      lastRouteSignature = '';
+      lastContextKey = '';
+      lastHeroMode = '';
+      if (activeTab === 'route') {
+        expandedStop = computeState(getNow()).stopIdx;
+      }
+      tick();
+    });
+
+    document.querySelectorAll('[data-sim-beers]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const count = Number(btn.dataset.simBeers);
+        checkedBeers = new Set(BEER_SLOTS.slice(0, count).map(b => b.id));
+        if (count === 0) {
+          extras = { beer: 0, tuske: 0 };
+          saveExtras();
+        }
+        saveBeers();
+        renderBeerCounter();
+        lastRouteSignature = '';
+        tick();
+      });
+    });
+
+    byId('test-delay-plus').addEventListener('click', () => adjustDelay(5));
+
+    byId('test-delay-zero').addEventListener('click', () => {
+      delayMap = {};
+      saveDelayMap();
+      lastRouteSignature = '';
+      lastContextKey = '';
+      tick();
+    });
+  }
+
+  // Initial render + 1s timer
+  renderBeerCounter();
+  tick();
+  setInterval(tick, 1000);
+
+  // Service worker registration with proper cache update lifecycle
+  const updateBanner = byId('update-banner');
+  const updateReload = byId('update-reload');
+  let waitingWorker = null;
+  let pendingReload = false;
+
+  function showUpdateBanner(worker) {
+    waitingWorker = worker || null;
+    byId('update-ver').textContent = APP_VERSION;
+    updateBanner.classList.remove('hidden');
+  }
+
+  updateReload.addEventListener('click', () => {
+    if (waitingWorker) {
+      pendingReload = true;
+      waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    } else {
+      window.location.reload();
+    }
+  });
+
+  if ('serviceWorker' in navigator) {
+    let hadController = Boolean(navigator.serviceWorker.controller);
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (pendingReload) {
+        pendingReload = false;
+        window.location.reload();
+        return;
+      }
+      if (hadController) {
+        showUpdateBanner(null);
+      }
+      hadController = true;
+    });
+
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(reg => {
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          showUpdateBanner(reg.waiting);
+        }
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              showUpdateBanner(nw);
+            }
+          });
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            reg.update().catch(() => {});
+          }
+        });
+      })
+      .catch(() => {});
+  }
 })();
 </script>
 </body>

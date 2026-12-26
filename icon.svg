@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b2314"/>
+      <stop offset="65%" stop-color="#5c3318"/>
+      <stop offset="100%" stop-color="#8a4b16"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(256 266)">
+    <!-- Beer mug body -->
+    <rect x="-86" y="-82" width="144" height="176" rx="22" fill="#f5a623" stroke="#fff8ee" stroke-width="14"/>
+    <!-- Beer handle -->
+    <path d="M58 -44 H92 A32 32 0 0 1 124 -12 V38 A32 32 0 0 1 92 70 H58" fill="none" stroke="#fff8ee" stroke-width="14" stroke-linecap="round"/>
+    <!-- Foam -->
+    <path d="M-92 -82 C-96 -116 -56 -126 -36 -108 C-22 -132 22 -132 36 -108 C56 -124 88 -108 64 -82 Z" fill="#fff8ee"/>
+    <!-- Glass shine -->
+    <line x1="-46" y1="-46" x2="-46" y2="56" stroke="#fff8ee" stroke-opacity="0.45" stroke-width="12" stroke-linecap="round"/>
+    <line x1="-10" y1="-46" x2="-10" y2="56" stroke="#fff8ee" stroke-opacity="0.3" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>
