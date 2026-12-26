@@ -4,7 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="Resti túra Szegedtől Ceglédig, 2026. december 29-én." />
-<meta name="theme-color" content="#3b2314" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#3b2314" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1e130c" media="(prefers-color-scheme: dark)" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -14,7 +16,7 @@
 <title>Resti túra · Szeged–Cegléd</title>
 <style>
   :root {
-    color-scheme: light;
+    color-scheme: light dark;
     --bg: #faf5ee;
     --surface: #ffffff;
     --soft: #f3ece1;
@@ -28,15 +30,71 @@
     --amber-dark: #8a4b16;
     --amber-bright: #f5b942;
     --amber-soft: #f7ead9;
+    --amber-border: #e4c49c;
     --green: #1f6e4a;
     --green-soft: #e6f4ec;
+    --banner-bg: #1f6e4a;
     --red: #b42318;
     --red-soft: #fdecea;
     --warn-bg: #fff5e1;
     --warn-border: #e5b96b;
     --warn-ink: #6e3d13;
+    --warn-strong: #4a2709;
+    --hero-bg: linear-gradient(155deg, #3b2314 0%, #5c3318 65%, #8a4b16 100%);
+    --hero-pre-bg: linear-gradient(155deg, #2a1b12 0%, #4d2c17 60%, #7d4416 100%);
+    --hero-done-bg: linear-gradient(155deg, #1b4332 0%, #245a41 60%, #8a4b16 100%);
+    --nav-bg: rgba(255, 252, 247, 0.96);
+    --rail-line: #d9cbb8;
+    --dot-idle: #bba892;
+    --test-bg: #fffbeb;
+    --test-fab-bg: #fef3c7;
+    --test-border: #d97706;
+    --test-chip-bg: #ffffff;
+    --test-chip-border: #fcd34d;
+    --test-ink: #78350f;
     --shadow: 0 3px 12px rgba(43, 29, 20, 0.06);
     --nav-h: 66px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14100d;
+      --surface: #1f1914;
+      --soft: #29211a;
+      --line: #372c23;
+      --line-soft: #32271e;
+      --ink: #f6ede2;
+      --muted: #b9a491;
+      --brown: #7a421a;
+      --brown-mid: #e6c6a0;
+      --amber: #c46d1b;
+      --amber-dark: #f0a34b;
+      --amber-bright: #f5b942;
+      --amber-soft: #332213;
+      --amber-border: #694420;
+      --green: #6ee7b7;
+      --green-soft: #132a1f;
+      --banner-bg: #1f6e4a;
+      --red: #fca5a5;
+      --red-soft: #331817;
+      --warn-bg: #2e2010;
+      --warn-border: #7a5219;
+      --warn-ink: #fcd9a0;
+      --warn-strong: #ffe7bf;
+      --hero-bg: linear-gradient(155deg, #1e130c 0%, #3d210f 70%, #6b3812 100%);
+      --hero-pre-bg: linear-gradient(155deg, #17100b 0%, #331d10 70%, #5a3112 100%);
+      --hero-done-bg: linear-gradient(155deg, #0f291e 0%, #1c4432 65%, #5c3111 100%);
+      --nav-bg: rgba(20, 16, 13, 0.94);
+      --rail-line: #403328;
+      --dot-idle: #6b5847;
+      --test-bg: #241b0f;
+      --test-fab-bg: #362712;
+      --test-border: #b45309;
+      --test-chip-bg: #2f2314;
+      --test-chip-border: #78350f;
+      --test-ink: #fde68a;
+      --shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+    }
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -71,7 +129,7 @@
     justify-content: space-between;
     gap: 10px;
     padding: 10px 14px;
-    background: var(--green);
+    background: var(--banner-bg);
     color: #fff;
     font-size: 0.84rem;
     font-weight: 600;
@@ -81,7 +139,7 @@
     border-radius: 8px;
     padding: 6px 12px;
     background: #fff;
-    color: var(--green);
+    color: var(--banner-bg);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -92,15 +150,15 @@
   .hero {
     padding: calc(16px + env(safe-area-inset-top)) 16px 18px;
     color: #fff8ee;
-    background: linear-gradient(155deg, #3b2314 0%, #5c3318 65%, #8a4b16 100%);
+    background: var(--hero-bg);
     box-shadow: 0 8px 24px rgba(59, 35, 20, 0.22);
     border-radius: 0 0 22px 22px;
   }
   .hero.hero-pre {
-    background: linear-gradient(155deg, #2a1b12 0%, #4d2c17 60%, #7d4416 100%);
+    background: var(--hero-pre-bg);
   }
   .hero.hero-done {
-    background: linear-gradient(155deg, #1b4332 0%, #245a41 60%, #8a4b16 100%);
+    background: var(--hero-done-bg);
   }
   .hero.hero-compact {
     padding-bottom: 14px;
@@ -324,7 +382,7 @@
   }
   .tag.amber {
     background: var(--amber-soft);
-    border-color: #e4c49c;
+    border-color: var(--amber-border);
     color: var(--amber-dark);
   }
 
@@ -374,7 +432,7 @@
   }
   .beer-btn.train {
     background: var(--amber-soft);
-    border-color: #e2c49e;
+    border-color: var(--amber-border);
     color: var(--amber-dark);
   }
   .beer-btn.active {
@@ -521,7 +579,7 @@
     font-size: 0.86rem;
     line-height: 1.45;
   }
-  .warn-card strong { color: #4a2709; }
+  .warn-card strong { color: var(--warn-strong); }
 
   .soft-pill {
     display: flex;
@@ -620,7 +678,7 @@
     top: 18px;
     bottom: 18px;
     width: 2.5px;
-    background: #d9cbb8;
+    background: var(--rail-line);
     border-radius: 999px;
   }
   .tl-item {
@@ -633,7 +691,7 @@
     width: 13px;
     height: 13px;
     border-radius: 50%;
-    background: #bba892;
+    background: var(--dot-idle);
     border: 2px solid var(--bg);
     z-index: 2;
   }
@@ -839,7 +897,7 @@
 
   /* Cegléd Concert Card */
   .concert-card {
-    background: linear-gradient(155deg, #3b2314 0%, #5c3318 65%, #8a4b16 100%);
+    background: var(--hero-bg);
     color: #fff8ee;
     border-radius: 18px;
     padding: 16px;
@@ -887,7 +945,7 @@
     width: 100%;
     max-width: 560px;
     padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-    background: rgba(255, 252, 247, 0.96);
+    background: var(--nav-bg);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-top: 1px solid var(--line);
@@ -936,9 +994,9 @@
     right: 12px;
     bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);
     z-index: 46;
-    border: 1px solid #d97706;
-    background: #fef3c7;
-    color: #78350f;
+    border: 1px solid var(--test-border);
+    background: var(--test-fab-bg);
+    color: var(--test-ink);
     font: inherit;
     font-size: 0.76rem;
     font-weight: 800;
@@ -955,12 +1013,12 @@
     width: 100%;
     max-width: 560px;
     z-index: 45;
-    background: #fffbeb;
-    border-top: 2px dashed #d97706;
+    background: var(--test-bg);
+    border-top: 2px dashed var(--test-border);
     padding: 9px 10px 10px;
     box-shadow: 0 -6px 20px rgba(43, 29, 20, 0.14);
     font-size: 0.74rem;
-    color: #78350f;
+    color: var(--test-ink);
   }
   .test-head {
     display: flex;
@@ -971,9 +1029,9 @@
     font-weight: 800;
   }
   .test-head button {
-    border: 1px solid #f59e0b;
-    background: #fff;
-    color: #78350f;
+    border: 1px solid var(--test-border);
+    background: var(--test-chip-bg);
+    color: var(--test-ink);
     font: inherit;
     font-size: 0.72rem;
     font-weight: 700;
@@ -992,9 +1050,9 @@
   .test-chips::-webkit-scrollbar { display: none; }
   .test-chip {
     flex-shrink: 0;
-    border: 1px solid #fcd34d;
-    background: #fff;
-    color: #78350f;
+    border: 1px solid var(--test-chip-border);
+    background: var(--test-chip-bg);
+    color: var(--test-ink);
     font: inherit;
     font-size: 0.72rem;
     font-weight: 750;
@@ -1031,14 +1089,14 @@
 <div class="app">
   <!-- Update banner (shown only when a new SW version installs) -->
   <div id="update-banner" class="update-banner hidden" role="status">
-    <span>Új verzió elérhető (<span id="update-ver">v10</span>).</span>
+    <span>Új verzió elérhető (<span id="update-ver">v11</span>).</span>
     <button id="update-reload" type="button">Frissítés</button>
   </div>
 
   <!-- HERO HEADER (Full on Élő tab, compact on other tabs) -->
   <header id="hero" class="hero">
     <div class="hero-top">
-      <span id="hero-date">2026. dec. 29. · RESTI TÚRA · v10</span>
+      <span id="hero-date">2026. dec. 29. · RESTI TÚRA · v11</span>
       <div class="hero-meta-right">
         <span id="header-beer-pill" class="pill-dark tabnum hidden">🍺 <span id="header-beer-count">0/9</span></span>
         <span class="pill-dark tabnum"><span id="conn-dot" class="live-dot ok"></span><span id="live-clock">--:--</span></span>
@@ -1090,7 +1148,7 @@
 
     <!-- Full Élő Hero: Trip Completed -->
     <div id="hero-done-body" class="hidden">
-      <span class="done-badge" id="done-badge">✅ Út teljesítve!</span>
+      <span class="done-badge" id="done-badge">🤔 Kiszálltál valahol csajozni?</span>
       <div class="hero-main">
         <div>
           <h1 class="hero-title">Túra teljesítve!</h1>
@@ -1282,7 +1340,10 @@
   <aside id="test-bar" class="test-bar hidden" aria-label="Teszt időutazás sáv">
     <div class="test-head">
       <span id="test-status" class="tabnum">Teszt mód · Valós idő</span>
-      <button type="button" id="test-collapse">Elrejt</button>
+      <div class="test-mini">
+        <button type="button" id="test-reset-all">Alapra</button>
+        <button type="button" id="test-collapse">Elrejt</button>
+      </div>
     </div>
     <div class="test-chips" id="test-presets">
       <button type="button" class="test-chip active" data-sim="real">Valós idő</button>
@@ -1335,7 +1396,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = 'v10';
+  const APP_VERSION = 'v11';
   const TOUR_DATE = '2026-12-29';
   const TZ_OFFSET = '+01:00'; // Hungary winter time (CET)
   const STORAGE_BEERS = 'resti-beers-v1';
@@ -1737,7 +1798,7 @@
       ? (extras.beer > 0 || extras.tuske > 0 ? '👑 Legenda resti-mester!' : '🏆 Arany resti-mester!')
       : base >= 6
         ? '😔 Ez most PP volt'
-        : '✅ Út teljesítve!';
+        : '🤔 Kiszálltál valahol csajozni?';
 
     const beerOut = byId('extra-beer-out');
     beerOut.textContent = String(extras.beer);
@@ -2238,6 +2299,30 @@
       saveDelayMap();
       lastRouteSignature = '';
       lastContextKey = '';
+      tick();
+    });
+
+    byId('test-reset-all').addEventListener('click', () => {
+      testOffsetMs = 0;
+      activeSimPreset = 'real';
+      checkedBeers.clear();
+      extras = { beer: 0, tuske: 0 };
+      delayMap = {};
+      try {
+        localStorage.removeItem(STORAGE_BEERS);
+        localStorage.removeItem(STORAGE_EXTRAS);
+        localStorage.removeItem(STORAGE_DELAY);
+      } catch {}
+      document.querySelectorAll('#test-presets .test-chip').forEach(b => {
+        b.classList.toggle('active', b.dataset.sim === 'real');
+      });
+      expandedStop = null;
+      lastActiveLegIdx = null;
+      lastRouteSignature = '';
+      lastContextKey = '';
+      lastHeroMode = '';
+      lastBeerUnlockSig = '';
+      renderBeerCounter();
       tick();
     });
   }
