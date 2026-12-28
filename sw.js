@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'resti-tura-v13';
+const CACHE_VERSION = 'resti-tura-v14';
 const CORE_ASSETS = [
   './',
   './index.html',

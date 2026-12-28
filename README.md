@@ -21,7 +21,7 @@ This document captures the intent, architecture, exact business rules, caching s
 | File | Purpose |
 |---|---|
 | `index.html` | Entire app: CSS (light + dark + print), semantic HTML for all 4 tabs, `?test=1` debug bar, next-day lock screen, and inline vanilla JS state machine. |
-| `sw.js` | Service worker (`resti-tura-v13`): Network-First (3s timeout) HTML, Stale-While-Revalidate static assets, strict origin/OK cache guards, immediate activation & cleanup. |
+| `sw.js` | Service worker (`resti-tura-v14`): Network-First (3s timeout) HTML, Stale-While-Revalidate static assets, strict origin/OK cache guards, immediate activation & cleanup. |
 | `manifest.webmanifest` | PWA metadata (`id`, `scope`, `start_url`, `display: standalone`, theme/background colors, icon declarations). |
 | `icon.svg` | Vector beer-mug favicon/icon. |
 | `icon-180.png` | `180×180` full-bleed PNG for iOS `apple-touch-icon` (Safari requires PNG). |
@@ -66,8 +66,10 @@ All time calculations use **explicit Hungary winter timezone (`+01:00`, CET)** a
 
 ```mermaid
 flowchart TD
-    A["now < firstDep (11:37 + IC 715 delay)"] -->|"before"| B["Pre-trip Countdown<br/>nap · óra · perc · mp"]
-    B -->|"now >= depMs"| C["transit · Úton<br/>(from [🍺] → to)<br/>Stat: Érkezésig"]
+    A["now < programStart (11:00)"] -->|"before"| B["Pre-trip Countdown<br/>nap · óra · perc · mp"]
+    B -->|"11:00 · Szeged resti"| E0["at · at-pub (Szeged)<br/>Most itt iszunk"]
+    E0 -->|"85% rule"| F0["at · to-station (sameBuilding)<br/>Úton a vonathoz"]
+    F0 -->|"now >= firstDep (11:37 + delay)"| C["transit · Úton<br/>(from [🍺] → to)<br/>Stat: Érkezésig"]
     C -->|"now >= arrMs & netMs <= 0"| F["at · to-station<br/>Stat: Állomásra"]
     C -->|"now >= arrMs & now < arrMs + walkMs"| D["at · to-pub<br/>Stat: Kocsmába"]
     D -->|"now >= arrMs + walkMs"| E["at · at-pub<br/>Most itt iszunk<br/>Stat: Kocsmában még"]
@@ -95,7 +97,7 @@ For any intermediate stop with arrival `arrMs`, next departure `nextDepMs`, and 
 - **Sub-phases at a stop (`phase === 'at'`):**
   - `to-pub` (`Kocsmába`): `arrMs ≤ now < pubArriveMs` → counts down to reaching the pub.
   - `at-pub` (`Kocsmában még`, eyebrow `Most itt iszunk`): `pubArriveMs ≤ now < leavePubMs` → counts down to leaving the pub.
-  - `to-station` (`Állomásra`): `leavePubMs ≤ now < nextDepMs` (or immediately if `pubDurationMs ≤ 0`) → counts down to train departure.
+  - `to-station` (`Állomásra`, or `Úton a vonathoz` / `Vonathoz` at Szeged where pub and train share the same building): `leavePubMs ≤ now < nextDepMs` (or immediately if `pubDurationMs ≤ 0`) → counts down to train departure.
 
 ### 4.2 `Útvonal` Pub-Time Pill Thresholds
 

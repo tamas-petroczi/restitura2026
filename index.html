@@ -1210,14 +1210,14 @@
 <div class="app">
   <!-- Update banner (shown only when a new SW version installs) -->
   <div id="update-banner" class="update-banner hidden" role="status">
-    <span>Új verzió elérhető (<span id="update-ver">v13</span>).</span>
+    <span>Új verzió elérhető (<span id="update-ver">v14</span>).</span>
     <button id="update-reload" type="button">Frissítés</button>
   </div>
 
   <!-- HERO HEADER (Full on Élő tab, compact on other tabs) -->
   <header id="hero" class="hero">
     <div class="hero-top">
-      <span id="hero-date">2026. dec. 29. · RESTI TÚRA · v13</span>
+      <span id="hero-date">2026. dec. 29. · RESTI TÚRA · v14</span>
       <div class="hero-meta-right">
         <span id="header-beer-pill" class="pill-dark tabnum hidden">🍺 <span id="header-beer-count">0/9</span></span>
         <span class="pill-dark tabnum"><span id="conn-dot" class="live-dot ok"></span><span id="live-clock">--:--</span></span>
@@ -1233,7 +1233,7 @@
     <div id="hero-pre-body" class="hidden">
       <div class="hero-eyebrow">Indulásig hátralévő idő</div>
       <h1 class="hero-title">Resti túra · Szeged–Cegléd</h1>
-      <p class="hero-sub" id="pre-sub">2026. dec. 29., kedd · 11:37 · IC 715</p>
+      <p class="hero-sub" id="pre-sub">2026. dec. 29., kedd · 11:00 kezdés · IC 715: 11:37</p>
       <div class="cd-grid" aria-live="polite">
         <div class="cd-tile"><div class="cd-num tabnum" id="cd-days">00</div><div class="cd-lbl">nap</div></div>
         <div class="cd-tile"><div class="cd-num tabnum" id="cd-hrs">00</div><div class="cd-lbl">óra</div></div>
@@ -1540,9 +1540,10 @@
 
 <script>
 (() => {
-  const APP_VERSION = 'v13';
+  const APP_VERSION = 'v14';
   const TOUR_DATE = '2026-12-29';
   const TZ_OFFSET = '+01:00'; // Hungary winter time (CET)
+  const PROGRAM_START_TIME = '11:00';
   const NEXT_DAY_MS = new Date(`2026-12-30T00:00:00${TZ_OFFSET}`).getTime();
   const STORAGE_BEERS = 'resti-beers-v1';
   const STORAGE_EXTRAS = 'resti-extras-v1';
@@ -1777,6 +1778,7 @@
 
   // Computes exact trip state where delay ONLY applies to the targeted next train
   function computeState(now) {
+    const programStartMs = toMs(PROGRAM_START_TIME, 0);
     const firstDep = toMs(LEGS[0].dep, legDelay(LEGS[0].train));
     const lastArr = toMs(LEGS[LEGS.length - 1].arr, legDelay(LEGS[LEGS.length - 1].train));
     const concertMs = toMs('20:00', 0);
@@ -1801,7 +1803,7 @@
 
     const isLocked = now >= NEXT_DAY_MS;
 
-    if (now < firstDep) {
+    if (now < programStartMs) {
       return {
         phase: 'before',
         isLocked,
@@ -1811,7 +1813,37 @@
         passedStops: 0,
         depMs: firstDep,
         arrMs: null,
-        countdownMs: firstDep - now,
+        countdownMs: programStartMs - now,
+        concertMs,
+        concertText,
+        concertLabel,
+        concertCardText,
+        now
+      };
+    }
+
+    // Official program started at 11:00 in Szeged vasúti resti (same building as departure)
+    if (now < firstDep) {
+      const totalMs = firstDep - programStartMs;
+      const pubDurationMs = Math.max(0, totalMs * 0.85);
+      const leavePubMs = programStartMs + pubDurationMs;
+      const subPhase = now < leavePubMs ? 'at-pub' : 'to-station';
+      const subCountdownMs = subPhase === 'at-pub' ? leavePubMs - now : firstDep - now;
+      return {
+        phase: 'at',
+        subPhase,
+        sameBuilding: true,
+        isLocked,
+        stopIdx: 0,
+        activeLegIdx: 0,
+        activeTrain: LEGS[0].train,
+        passedStops: 0,
+        depMs: firstDep,
+        arrMs: programStartMs,
+        pubArriveMs: programStartMs,
+        leavePubMs,
+        pubLeftMs: Math.max(0, leavePubMs - now),
+        countdownMs: subCountdownMs,
         concertMs,
         concertText,
         concertLabel,
@@ -2043,7 +2075,7 @@
       const arrDelay = incomingLeg ? legDelay(incomingLeg.train) : 0;
       const depDelay = outgoingLeg ? legDelay(outgoingLeg.train) : 0;
 
-      const arrMs = s.arrive ? toMs(s.arrive, arrDelay) : null;
+      const arrMs = s.arrive ? toMs(s.arrive, arrDelay) : (i === 0 ? toMs(PROGRAM_START_TIME, 0) : null);
       const depMs = s.depart ? toMs(s.depart, depDelay) : null;
       const arrActual = arrMs ? fmtHM(arrMs) : null;
       const depActual = depMs ? fmtHM(depMs) : null;
@@ -2079,7 +2111,7 @@
 
       const arrHtml = s.arrive
         ? (arrDelay !== 0 ? `<s>${s.arrive}</s>${arrActual}` : s.arrive)
-        : 'Ind.';
+        : (i === 0 ? PROGRAM_START_TIME : 'Ind.');
       const depHtml = s.depart
         ? (depDelay !== 0 ? `<s>${s.depart}</s>${depActual}` : s.depart)
         : 'Cél';
@@ -2140,7 +2172,7 @@
     lastContextKey = key;
 
     const el = byId('live-context-card');
-    if (st.phase === 'before') {
+    if (st.phase === 'before' || (st.phase === 'at' && st.stopIdx === 0)) {
       const startStr = fmtHM(toMs('11:37', legDelay('IC 715')));
       el.innerHTML = `
         <div class="card">
@@ -2271,7 +2303,7 @@
       byId('cd-mins').textContent = pad2(Math.floor((totalSec % 3600) / 60));
       byId('cd-secs').textContent = pad2(totalSec % 60);
       const d = legDelay('IC 715');
-      byId('pre-sub').textContent = `2026. dec. 29., kedd · ${fmtHM(st.depMs)}${d ? ` (eredeti: 11:37, ${delayLabel(d)})` : ''} · IC 715`;
+      byId('pre-sub').textContent = `2026. dec. 29., kedd · ${PROGRAM_START_TIME} kezdés · IC 715: ${fmtHM(st.depMs)}${d ? ` (eredeti: 11:37, ${delayLabel(d)})` : ''}`;
       const mavBtn = byId('pre-mav-btn');
       mavBtn.href = mavUrl('IC 715');
     } else if (st.phase === 'at' || st.phase === 'transit') {
@@ -2291,6 +2323,12 @@
           byId('live-sub').textContent = `${stop.pub} · tovább ${fmtHM(st.depMs)}${delayTag} · ${st.activeTrain}`;
           byId('live-stat-label').textContent = 'Kocsmában még';
           byId('live-stat-val').textContent = st.pubLeftMs > 0 ? fmtDur(st.pubLeftMs) : 'Indulás!';
+        } else if (st.sameBuilding) {
+          byId('live-eyebrow').textContent = 'Úton a vonathoz';
+          byId('live-title').textContent = `${stop.name} · ${st.activeTrain}`;
+          byId('live-sub').textContent = `Indulás ${fmtHM(st.depMs)}${delayTag} · ugyanebben az épületben`;
+          byId('live-stat-label').textContent = 'Vonathoz';
+          byId('live-stat-val').textContent = fmtDur(st.countdownMs);
         } else {
           byId('live-eyebrow').textContent = 'Vissza az állomásra';
           byId('live-title').textContent = `${stop.name} állomás`;
